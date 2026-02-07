@@ -1,0 +1,32 @@
+{
+  "name": "@openclaw/blockchain-pos",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenClaw区块链节点扩展 - EVM兼容的POS区块链节点",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "service": {
+      "id": "blockchain-pos",
+      "label": "区块链节点(POS)",
+      "description": "EVM兼容的POS区块链节点,支持质押和挖矿收益管理"
+    },
+    "install": {
+      "npmSpec": "@openclaw/blockchain-pos",
+      "localPath": "extensions/blockchain-pos",
+      "defaultChoice": "local"
+    }
+  },
+  "dependencies": {
+    "openclaw": "workspace:*",
+    "ethers": "^6.13.0",
+    "dockerode": "^4.0.2",
+    "zod": "^4.3.6",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^3.3.31",
+    "@types/pg": "^8.11.10"
+  }
+}

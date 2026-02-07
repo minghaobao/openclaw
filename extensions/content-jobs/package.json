@@ -1,0 +1,11 @@
+{
+  "name": "@openclaw/content-jobs",
+  "version": "2026.1.29",
+  "type": "module",
+  "description": "OpenClaw content crawler/publisher job scheduler",
+  "dependencies": {
+    "@openclaw/content-core": "2026.1.29",
+    "@openclaw/content-crawler": "2026.1.29",
+    "@openclaw/social-publisher": "2026.1.29"
+  }
+}

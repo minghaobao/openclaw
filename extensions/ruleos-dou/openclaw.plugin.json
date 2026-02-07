@@ -1,0 +1,36 @@
+{
+  "id": "ruleos-dou",
+  "name": "RuleOS DOU",
+  "description": "RuleOS DOU 去中心化组织平台集成",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用 RuleOS DOU 扩展"
+      },
+      "apiBaseUrl": {
+        "type": "string",
+        "default": "https://dou-testnet.ruleos.com",
+        "description": "DOU 平台 API 基础 URL"
+      },
+      "chainId": {
+        "type": "number",
+        "default": 801,
+        "description": "区块链 Chain ID"
+      },
+      "walletPrivateKey": {
+        "type": "string",
+        "description": "钱包私钥（用于签名交易，可选）"
+      },
+      "monitorIntervalMs": {
+        "type": "number",
+        "default": 60000,
+        "description": "监控轮询间隔（毫秒）"
+      }
+    },
+    "required": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "content-jobs",
+  "name": "Content Jobs",
+  "description": "Internal content scheduling helpers",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

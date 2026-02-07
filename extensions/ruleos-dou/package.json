@@ -1,0 +1,35 @@
+{
+  "name": "@openclaw/ruleos-dou",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenClaw RuleOS DOU 平台集成 - 项目发起/话题管理/状态监控",
+  "keywords": [
+    "openclaw",
+    "ruleos",
+    "dou",
+    "web3",
+    "dao",
+    "governance"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "service": {
+      "id": "ruleos-dou",
+      "label": "RuleOS DOU (测试网)",
+      "description": "去中心化组织协作平台集成, 支持项目创建、话题管理、Token 查询"
+    },
+    "install": {
+      "npmSpec": "@openclaw/ruleos-dou",
+      "localPath": "extensions/ruleos-dou",
+      "defaultChoice": "local"
+    }
+  },
+  "dependencies": {
+    "openclaw": "workspace:*",
+    "ethers": "^6.13.0",
+    "zod": "^4.3.6"
+  },
+  "license": "MIT"
+}

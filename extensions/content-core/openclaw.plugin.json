@@ -1,0 +1,9 @@
+{
+  "id": "content-core",
+  "name": "Content Core",
+  "description": "Internal content pipeline types",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

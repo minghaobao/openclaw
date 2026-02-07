@@ -1,0 +1,115 @@
+version: "3.9"
+
+services:
+  # ============================================
+  # 区块链节点服务 (Geth)
+  # ============================================
+  blockchain-node:
+    build:
+      context: .
+      dockerfile: Dockerfile.geth
+    container_name: openclaw-blockchain-node
+    hostname: blockchain-node
+    ports:
+      - "${BLOCKCHAIN_RPC_PORT:-18545}:8545"     # HTTP RPC
+      - "${BLOCKCHAIN_WS_PORT:-18546}:8546"      # WebSocket
+      - "${BLOCKCHAIN_P2P_PORT:-30303}:30303"    # P2P TCP
+      - "${BLOCKCHAIN_P2P_PORT:-30303}:30303/udp" # P2P UDP
+    volumes:
+      - blockchain-data:/root/.ethereum
+      - ./genesis-pos.json:/root/genesis.json:ro
+    networks:
+      - openclaw-blockchain
+    restart: unless-stopped
+    environment:
+      - ETHEREUM_NETWORK_ID=18789
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-X", "POST", "-H", "Content-Type: application/json",
+             "--data", '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}',
+             "http://localhost:8545"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ============================================
+  # PostgreSQL数据库服务
+  # ============================================
+  blockchain-db:
+    image: postgres:16-alpine
+    container_name: openclaw-blockchain-db
+    hostname: blockchain-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openclaw_blockchain}
+      POSTGRES_USER: ${POSTGRES_USER:-openclaw}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - openclaw-blockchain
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openclaw} -d ${POSTGRES_DB:-openclaw_blockchain}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ============================================
+  # pgAdmin (可选,用于数据库管理)
+  # ============================================
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: openclaw-blockchain-pgadmin
+    profiles:
+      - debug
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@openclaw.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    ports:
+      - "${PGADMIN_PORT:-15432}:80"
+    networks:
+      - openclaw-blockchain
+    restart: unless-stopped
+    depends_on:
+      - blockchain-db
+
+# ============================================
+# 数据卷
+# ============================================
+volumes:
+  blockchain-data:
+    name: openclaw-blockchain-data
+    driver: local
+  db-data:
+    name: openclaw-blockchain-db-data
+    driver: local
+  pgadmin-data:
+    name: openclaw-blockchain-pgadmin-data
+    driver: local
+
+# ============================================
+# 网络
+# ============================================
+networks:
+  openclaw-blockchain:
+    name: openclaw-blockchain-network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16

@@ -1,0 +1,9 @@
+{
+  "id": "content-store-mysql",
+  "name": "Content Store MySQL",
+  "description": "Internal MySQL content store",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,58 @@
+import { z } from 'zod';
+
+/**
+ * 区块链节点配置Schema
+ */
+export const BlockchainConfigSchema = z.object({
+  enabled: z.boolean().default(true).describe('启用区块链节点'),
+
+  rpcUrl: z.string().default('http://localhost:18545').describe('区块链RPC端点URL'),
+
+  chainId: z.number().default(18789).describe('链ID'),
+
+  wallet: z.object({
+    privateKey: z.string().optional().describe('钱包私钥(建议使用环境变量)'),
+    address: z.string().optional().describe('钱包地址')
+  }).optional().describe('钱包配置'),
+
+  staking: z.object({
+    contractAddress: z.string().describe('质押合约地址'),
+    minStakeAmount: z.string().default('1').describe('最小质押金额(ETH)')
+  }).optional().describe('质押配置'),
+
+  docker: z.object({
+    image: z.string().default('openclaw-blockchain:latest').describe('Docker镜像名称'),
+    composeFile: z.string().default('docker-compose.yml').describe('Compose配置文件'),
+    dataVolume: z.string().default('blockchain-data').describe('数据卷名称')
+  }).optional().describe('Docker配置'),
+
+  database: z.object({
+    host: z.string().default('localhost').describe('数据库主机'),
+    port: z.number().default(5432).describe('数据库端口'),
+    database: z.string().default('openclaw_blockchain').describe('数据库名称'),
+    user: z.string().default('openclaw').describe('数据库用户'),
+    password: z.string().optional().describe('数据库密码(建议使用环境变量)')
+  }).optional().describe('数据库配置')
+});
+
+export type BlockchainConfig = z.infer<typeof BlockchainConfigSchema>;
+
+/**
+ * 默认配置
+ */
+export const DEFAULT_BLOCKCHAIN_CONFIG: BlockchainConfig = {
+  enabled: true,
+  rpcUrl: 'http://localhost:18545',
+  chainId: 18789,
+  docker: {
+    image: 'openclaw-blockchain:latest',
+    composeFile: 'docker-compose.yml',
+    dataVolume: 'blockchain-data'
+  },
+  database: {
+    host: 'localhost',
+    port: 5432,
+    database: 'openclaw_blockchain',
+    user: 'openclaw'
+  }
+};

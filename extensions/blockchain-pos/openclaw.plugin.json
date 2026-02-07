@@ -1,0 +1,107 @@
+{
+  "id": "blockchain-pos",
+  "name": "区块链节点(POS)",
+  "version": "0.1.0",
+  "description": "EVM兼容的POS区块链节点,支持质押和挖矿收益管理",
+  "author": "OpenClaw Contributors",
+  "services": [
+    "blockchain"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "启用区块链节点"
+      },
+      "rpcUrl": {
+        "type": "string",
+        "default": "http://localhost:18545",
+        "description": "区块链RPC端点URL"
+      },
+      "chainId": {
+        "type": "number",
+        "default": 18789,
+        "description": "链ID"
+      },
+      "wallet": {
+        "type": "object",
+        "properties": {
+          "privateKey": {
+            "type": "string",
+            "description": "钱包私钥(建议使用环境变量)"
+          },
+          "address": {
+            "type": "string",
+            "description": "钱包地址"
+          }
+        }
+      },
+      "staking": {
+        "type": "object",
+        "properties": {
+          "contractAddress": {
+            "type": "string",
+            "description": "质押合约地址"
+          },
+          "minStakeAmount": {
+            "type": "string",
+            "default": "1",
+            "description": "最小质押金额(ETH)"
+          }
+        }
+      },
+      "docker": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "default": "openclaw-blockchain:latest",
+            "description": "Docker镜像名称"
+          },
+          "composeFile": {
+            "type": "string",
+            "default": "docker-compose.yml",
+            "description": "Compose配置文件"
+          },
+          "dataVolume": {
+            "type": "string",
+            "default": "blockchain-data",
+            "description": "数据卷名称"
+          }
+        }
+      },
+      "database": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "default": "localhost",
+            "description": "数据库主机"
+          },
+          "port": {
+            "type": "number",
+            "default": 5432,
+            "description": "数据库端口"
+          },
+          "database": {
+            "type": "string",
+            "default": "openclaw_blockchain",
+            "description": "数据库名称"
+          },
+          "user": {
+            "type": "string",
+            "default": "openclaw",
+            "description": "数据库用户"
+          },
+          "password": {
+            "type": "string",
+            "description": "数据库密码(建议使用环境变量)"
+          }
+        }
+      }
+    }
+  }
+}

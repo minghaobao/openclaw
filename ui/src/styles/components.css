@@ -36,6 +36,15 @@
   line-height: 1.5;
 }
 
+.content-ops-frame {
+  width: 100%;
+  min-height: 520px;
+  height: 72vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
 /* ===========================================
    Stats - Bold values, subtle labels
    =========================================== */

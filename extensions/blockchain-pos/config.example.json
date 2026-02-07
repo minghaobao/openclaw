@@ -1,0 +1,27 @@
+{
+  "blockchain": {
+    "enabled": true,
+    "rpcUrl": "http://localhost:18545",
+    "chainId": 18789,
+    "wallet": {
+      "privateKey": "${BLOCKCHAIN_PRIVATE_KEY}",
+      "address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0"
+    },
+    "staking": {
+      "contractAddress": "0x1234567890123456789012345678901234567890",
+      "minStakeAmount": "1"
+    },
+    "docker": {
+      "image": "openclaw-blockchain:latest",
+      "composeFile": "docker-compose.yml",
+      "dataVolume": "blockchain-data"
+    },
+    "database": {
+      "host": "localhost",
+      "port": 5432,
+      "database": "openclaw_blockchain",
+      "user": "openclaw",
+      "password": "${DB_PASSWORD}"
+    }
+  }
+}

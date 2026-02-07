@@ -4,6 +4,7 @@ import type { GatewayHelloOk } from "../gateway";
 import { formatAgo, formatDurationMs } from "../format";
 import { formatNextRun } from "../presenter";
 import type { UiSettings } from "../storage";
+import { renderContentOps } from "./content-ops";
 
 export type OverviewProps = {
   connected: boolean;
@@ -16,6 +17,7 @@ export type OverviewProps = {
   cronEnabled: boolean | null;
   cronNext: number | null;
   lastChannelsRefresh: number | null;
+  config: Record<string, unknown> | null;
   onSettingsChange: (next: UiSettings) => void;
   onPasswordChange: (next: string) => void;
   onSessionKeyChange: (next: string) => void;
@@ -236,6 +238,11 @@ export function renderOverview(props: OverviewProps) {
         <div class="muted">Next wake ${formatNextRun(props.cronNext)}</div>
       </div>
     </section>
+
+    ${renderContentOps({
+      gatewayUrl: props.settings.gatewayUrl,
+      config: props.config,
+    })}
 
     <section class="card" style="margin-top: 18px;">
       <div class="card-title">Notes</div>

@@ -1,0 +1,9 @@
+{
+  "id": "content-crawler",
+  "name": "Content Crawler",
+  "description": "Internal content crawler pipeline",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "social-publisher",
+  "name": "Social Publisher",
+  "description": "Internal social publishing adapters",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

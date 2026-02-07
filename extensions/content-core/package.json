@@ -1,0 +1,6 @@
+{
+  "name": "@openclaw/content-core",
+  "version": "2026.1.29",
+  "type": "module",
+  "description": "OpenClaw content pipeline core types and helpers"
+}
