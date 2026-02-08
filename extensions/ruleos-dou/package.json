@@ -27,9 +27,25 @@
     }
   },
   "dependencies": {
-    "openclaw": "workspace:*",
     "ethers": "^6.13.0",
     "zod": "^4.3.6"
   },
-  "license": "MIT"
+  "devDependencies": {
+    "openclaw": "workspace:*",
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run src/__tests__/unit",
+    "test:integration": "vitest run src/__tests__/integration",
+    "test:e2e": "vitest run src/__tests__/e2e",
+    "test:live": "LIVE=1 vitest run src/__tests__/e2e"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@sinclair/typebox": "*"
+  }
 }

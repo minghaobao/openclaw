@@ -1,3 +1,6 @@
+# importent
+节约TOKEN，除了编写代码和不需控制，输出文字尽量精简，除非明确要求，不输出详细报告
+
 # Repository Guidelines
 - Repo: https://github.com/openclaw/openclaw
 - GitHub issues/comments/PR comments: use literal multiline strings or `-F - <<'EOF'` (or $'...') for real newlines; never embed "\\n".

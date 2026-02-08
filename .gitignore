@@ -71,3 +71,5 @@ USER.md
 
 # local tooling
 .serena/
+.wallet.json
+extensions/ruleos-dou/.wallet.json

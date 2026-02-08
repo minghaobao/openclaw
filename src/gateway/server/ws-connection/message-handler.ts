@@ -39,7 +39,7 @@ import {
   validateConnectParams,
   validateRequestFrame,
 } from "../../protocol/index.js";
-import { GATEWAY_CLIENT_IDS } from "../../protocol/client-info.js";
+import { GATEWAY_CLIENT_IDS, normalizeConnectClientId } from "../../protocol/client-info.js";
 import { MAX_BUFFERED_BYTES, MAX_PAYLOAD_BYTES, TICK_INTERVAL_MS } from "../../server-constants.js";
 import type { GatewayRequestContext, GatewayRequestHandlers } from "../../server-methods/types.js";
 import { handleGatewayRequest } from "../../server-methods.js";
@@ -302,6 +302,10 @@ export function attachGatewayWsMessageHandler(params: {
 
         const frame = parsed as RequestFrame;
         const connectParams = frame.params as ConnectParams;
+        // Normalize legacy client ids (e.g. clawdbot-control-ui) to canonical id so isControlUi etc. work
+        connectParams.client.id = normalizeConnectClientId(
+          connectParams.client.id,
+        ) as ConnectParams["client"]["id"];
         const clientLabel = connectParams.client.displayName ?? connectParams.client.id;
 
         // protocol negotiation
@@ -376,8 +380,9 @@ export function attachGatewayWsMessageHandler(params: {
         const device = disableControlUiDeviceAuth ? null : deviceRaw;
         if (!device) {
           const canSkipDevice = allowControlUiBypass ? hasSharedAuth : hasTokenAuth;
-
-          if (isControlUi && !allowControlUiBypass) {
+          // Require HTTPS/localhost only when config does not allow insecure auth AND client sent no token/password.
+          const requireSecureContext = isControlUi && !allowControlUiBypass && !hasSharedAuth;
+          if (requireSecureContext) {
             const errorMessage = "control ui requires HTTPS or localhost (secure context)";
             setHandshakeState("failed");
             setCloseCause("control-ui-insecure-auth", {

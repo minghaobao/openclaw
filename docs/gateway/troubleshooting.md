@@ -85,6 +85,20 @@ blocks WebCrypto, so device identity can’t be generated.
   use a gateway token (token-only; no device identity/pairing). See
   [Control UI](/web/control-ui#insecure-http).
 
+### WebSocket connect rejected (code 1008, "invalid connect params" / client id)
+
+If the dashboard shows **Connected** from one place but the **chat does not reply** when opened from a public URL (e.g. via a reverse proxy), or the browser DevTools show the WebSocket closing with **code 1008** and a reason like `invalid connect params: at /client/id: must be equal to constant`, the gateway is rejecting the connect handshake because the client sent an unrecognized `client.id`.
+
+**Fix:**
+
+1. **Reverse proxy:** If the gateway is behind nginx/Caddy/etc., set `gateway.trustedProxies` so the gateway trusts the proxy and uses `X-Forwarded-For` correctly. Example (proxy on same host):
+   ```bash
+   openclaw config set gateway.trustedProxies '["127.0.0.1"]'
+   ```
+   See [Reverse proxy configuration](/gateway/security#reverse-proxy-configuration).
+
+2. **Client id:** Newer gateway versions accept common composite client ids (e.g. control UI sending id + mode + version). Ensure the gateway is up to date. If you still see 1008, check that the Control UI bundle sends `client.id` equal to `openclaw-control-ui` (or another [allowed client id](https://github.com/openclaw/openclaw/blob/main/src/gateway/protocol/client-info.ts)).
+
 ### CI Secrets Scan Failed
 
 This means `detect-secrets` found new candidates not yet in the baseline.

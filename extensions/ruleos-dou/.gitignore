@@ -1,0 +1,17 @@
+# 测试配置 - 包含私钥,不要提交!
+.env.test
+.test-wallet.json
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+.DS_Store
+
+# 构建输出
+dist/
+build/
+
+# 依赖
+node_modules/

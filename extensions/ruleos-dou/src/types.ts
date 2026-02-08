@@ -132,6 +132,7 @@ export type DouConfig = {
   enabled: boolean;
   apiBaseUrl: string;
   chainId: number;
+  rpcUrl?: string;
   walletPrivateKey?: string;
   monitorIntervalMs: number;
 };
@@ -154,4 +155,54 @@ export type PaginatedResponse<T> = {
   total: number;
   page: number;
   limit: number;
+};
+
+/**
+ * 发射前预检请求参数 (POST /api/v1/organization/token/launch/pre)
+ */
+export type LaunchPreParams = {
+  tokenName: string;
+  tokenSymbol: string;
+  chainId: number;
+  walletAddress: string;
+  message?: string;
+  signature: string;
+};
+
+/**
+ * 发射前预检响应：返回接收地址，向该地址转 10 ETH 后后台会发射 DOU
+ */
+export type LaunchPreResult = {
+  receiveAddress: string;
+  [key: string]: unknown;
+};
+
+/**
+ * 发射请求参数 (POST /api/v1/organization/token/launch)，在向 receiveAddress 转账后调用
+ */
+export type LaunchPostParams = {
+  receiveAddress: string;
+  payHash: string;
+  chainId: number;
+  ticker: string;
+  douNetEnabled?: boolean;
+  douNetId?: number;
+  swapInTokenType?: string;
+  competitionId?: number;
+  postId?: number;
+};
+
+/**
+ * 组织列表项（用于轮询创建状态）
+ */
+export type OrganizationListItem = {
+  id: number;
+  name: string;
+  code: string;
+  tokenLaunchInfo?: {
+    status: string;
+    token?: string;
+    governor?: string;
+  };
+  [key: string]: unknown;
 };

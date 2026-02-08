@@ -2,26 +2,28 @@
 
 ## ✅ 实现状态更新 (2026-02-07)
 
-**MVP 完成**: OpenClaw 扩展已实现并可用
+**MVP v2 完成**: OpenClaw 扩展已实现核心只读功能
 
 **安装位置**: `extensions/ruleos-dou/`
 
 **已实现功能**:
-- ✅ Token 列表查询 (`openclaw dou token list`)
+- ✅ Token 列表查询 (`openclaw dou token list [--limit N] [--page N]`)
+- ✅ Token 详情查询 (`openclaw dou token info <address>`)
 - ✅ JSON 格式输出支持 (`--json`)
 - ✅ 分页支持 (`--page`, `--limit`)
 - ✅ 配置查看 (`openclaw dou config`)
 
-**关键修复**:
+**关键技术点**:
 1. API 请求需要添加 `User-Agent` 和 `Referer` 请求头
-2. 响应结构使用 `data.tokens` 而非 `data.list`
-3. 数字字段以字符串格式返回,需要转换
+2. Token 列表响应: `{code, msg, data: {tokens: [], total, page, size}}`
+3. Token 详情响应: `{code, msg, data: DouToken}`
+4. 数字字段(price, marketCap等)以字符串格式返回,需要 parseFloat 转换
+5. 年龄计算: `deployTime` 字段是 Unix 时间戳
 
-**待实现**:
-- Token 详情查询
-- DOU 详情查询
-- K 线数据查询
-- 写操作(创建项目、发起话题等)
+**暂不可用**:
+- ❌ DOU 详情查询 (API 返回 500,可能需要钱包认证)
+- ❌ K 线数据查询 (未测试)
+- ❌ 写操作(创建项目、发起话题等,需要钱包签名)
 
 ---
 

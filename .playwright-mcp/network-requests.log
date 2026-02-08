@@ -1,0 +1,7 @@
+[POST] https://pulse.walletconnect.org/batch?projectId=bd9bc0d6a66db832268b35bc9bce97af&st=appkit&sv=html-ethers5-1.8.2 => [FAILED] net::ERR_ABORTED
+[POST] https://pulse.walletconnect.org/batch?projectId=bd9bc0d6a66db832268b35bc9bce97af&st=appkit&sv=html-ethers5-1.8.2 => [FAILED] net::ERR_ABORTED
+[POST] https://dou-testnet.ruleos.com/api/v1/organization/config => [200] 
+[HEAD] https://dou-testnet.ruleos.com/explore/token => [200] OK
+[HEAD] https://dou-testnet.ruleos.com/explore/token => [200] OK
+[GET] https://api.web3modal.org/appkit/v1/config?projectId=bd9bc0d6a66db832268b35bc9bce97af&st=appkit&sv=html-ethers5-1.8.2 => [200] 
+[POST] https://dou-testnet.ruleos.com/launch-api/v2/tokeninfo/tokens => [200] OK

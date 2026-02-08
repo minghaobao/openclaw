@@ -1,0 +1,46 @@
+{
+  "status": true,
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "id": 200,
+    "chainId": 801,
+    "creator": "0x3d26652d4f6ce93016a2a359102380c32fe9939f",
+    "categoryId": 20080,
+    "projectId": 0,
+    "name": "Mythverse",
+    "code": "Mythverse",
+    "logo": "https://res-os.ruleos.com/p/251212/858e9996ed374c4a8d73d3bf0ffbc415.png",
+    "cover": "https://res-os.ruleos.com/p/251212/f293b7919dc6480c96f2e142914e7929.png",
+    "description": "",
+    "profileInstanceId": 0,
+    "sequence": 100,
+    "status": 1,
+    "lockedFields": "",
+    "hide": false,
+    "douNetEnabled": false,
+    "douNetId": 0,
+    "createTime": "2025-12-09 04:54:03",
+    "competitionOrgId": 0,
+    "competitionId": 0,
+    "siteId": 5,
+    "channelGroups": [],
+    "joined": false,
+    "members": 9,
+    "onlineMembers": 1,
+    "questInfo": {
+      "total": 0,
+      "myParticipations": 0
+    },
+    "governanceInfo": {
+      "total": 0,
+      "myParticipations": 0
+    },
+    "admins": [],
+    "douNetMembers": 0,
+    "logoCreationQuestId": 0,
+    "descCreationQuestId": 0,
+    "promotionQuestId": 0,
+    "committeeElectionProposalId": 0
+  }
+}

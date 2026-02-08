@@ -1,0 +1,405 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e7]: Testnet
+    - generic [ref=e8]:
+      - img [ref=e11]
+      - generic [ref=e13] [cursor=pointer]: Connect
+  - generic [ref=e37]:
+    - generic [ref=e38]:
+      - radiogroup "radio-group" [ref=e40]:
+        - generic [ref=e41]:
+          - radio "Hot" [checked] [ref=e42]
+          - generic [ref=e44] [cursor=pointer]: Hot
+        - generic [ref=e45]:
+          - radio "Favorite" [ref=e46]
+          - generic [ref=e48] [cursor=pointer]: Favorite
+        - generic [ref=e49]:
+          - radio "Inventory" [ref=e50]
+          - generic [ref=e52] [cursor=pointer]: Inventory
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - textbox "Search Name/CA" [ref=e58]
+          - button [ref=e59]
+        - generic [ref=e63] [cursor=pointer]:
+          - textbox "Select" [ref=e65]: All Chains
+          - img [ref=e68]
+        - generic [ref=e70]:
+          - img [ref=e71]
+          - generic [ref=e72]: Quick Buy
+          - textbox "Amount" [ref=e75]
+    - generic [ref=e77]:
+      - table [ref=e79]:
+        - rowgroup [ref=e92]:
+          - row "Token Age sort Liq sort MC sort Holders sort Treasury sort 24h TXs sort 24h Vol sort Price sort 24h % sort" [ref=e93]:
+            - columnheader "Token" [ref=e94]:
+              - generic [ref=e95]: Token
+            - columnheader "Age sort" [ref=e96]:
+              - generic [ref=e98] [cursor=pointer]:
+                - generic [ref=e99]: Age
+                - img "sort" [ref=e100]
+            - columnheader "Liq sort" [ref=e101]:
+              - generic [ref=e103] [cursor=pointer]:
+                - generic [ref=e104]: Liq
+                - img "sort" [ref=e105]
+            - columnheader "MC sort" [ref=e106]:
+              - generic [ref=e108] [cursor=pointer]:
+                - generic [ref=e109]: MC
+                - img "sort" [ref=e110]
+            - columnheader "Holders sort" [ref=e111]:
+              - generic [ref=e113] [cursor=pointer]:
+                - generic [ref=e114]: Holders
+                - img "sort" [ref=e115]
+            - columnheader "Treasury sort" [ref=e116]:
+              - generic [ref=e118] [cursor=pointer]:
+                - generic [ref=e119]: Treasury
+                - img "sort" [ref=e120]
+            - columnheader "24h TXs sort" [ref=e121]:
+              - generic [ref=e123] [cursor=pointer]:
+                - generic [ref=e124]: 24h TXs
+                - img "sort" [ref=e125]
+            - columnheader "24h Vol sort" [ref=e126]:
+              - generic [ref=e128] [cursor=pointer]:
+                - generic [ref=e129]: 24h Vol
+                - img "sort" [ref=e130]
+            - columnheader "Price sort" [ref=e131]:
+              - generic [ref=e133] [cursor=pointer]:
+                - generic [ref=e134]: Price
+                - img "sort" [ref=e135]
+            - columnheader "24h % sort" [ref=e136]:
+              - generic [ref=e138] [cursor=pointer]:
+                - generic [ref=e139]: 24h %
+                - img "sort" [ref=e140]
+            - columnheader [ref=e141]
+      - table [ref=e146]:
+        - rowgroup [ref=e159]:
+          - row "Doge 0xaEa...0a7 7d $331.1K $1.6M 11 37.58% 0 0 0 $0 $0.001646 0.00% Buy 0" [ref=e160]:
+            - cell "Doge 0xaEa...0a7" [ref=e161]:
+              - generic [ref=e163]:
+                - img [ref=e165] [cursor=pointer]
+                - img [ref=e168]
+                - generic [ref=e174]:
+                  - generic [ref=e176]: Doge
+                  - paragraph [ref=e177] [cursor=pointer]:
+                    - generic [ref=e178]: 0xaEa...0a7
+            - cell "7d" [ref=e179]:
+              - generic [ref=e180]: 7d
+            - cell "$331.1K" [ref=e181]:
+              - generic [ref=e184]: $331.1K
+            - cell "$1.6M" [ref=e185]:
+              - generic [ref=e187]: $1.6M
+            - cell "11" [ref=e188]:
+              - generic [ref=e190]: "11"
+            - cell "37.58%" [ref=e191]:
+              - generic [ref=e194]: 37.58%
+            - cell "0 0 0" [ref=e195]:
+              - generic [ref=e197]:
+                - text: "0"
+                - generic [ref=e198]:
+                  - generic [ref=e199]: "0"
+                  - generic [ref=e200]: "0"
+            - cell "$0" [ref=e201]:
+              - generic [ref=e202]: $0
+            - cell "$0.001646" [ref=e203]:
+              - generic [ref=e205]: $0.001646
+            - cell "0.00%" [ref=e206]:
+              - generic [ref=e207]: 0.00%
+            - cell "Buy 0" [ref=e208]:
+              - generic [ref=e211] [cursor=pointer]:
+                - generic [ref=e212]: Buy
+                - generic [ref=e213]: "0"
+          - row "万 万能 0x098...a50 12d $157.2K $655.3K 6 38.60% 0 0 0 $0 $0.0006553 0.00% Buy 0" [ref=e214]:
+            - cell "万 万能 0x098...a50" [ref=e215]:
+              - generic [ref=e217]:
+                - img [ref=e219] [cursor=pointer]
+                - generic [ref=e221]:
+                  - img [ref=e222]
+                  - generic [ref=e228]: 万
+                - generic [ref=e229]:
+                  - generic [ref=e231]: 万能
+                  - paragraph [ref=e232] [cursor=pointer]:
+                    - generic [ref=e233]: 0x098...a50
+            - cell "12d" [ref=e234]:
+              - generic [ref=e235]: 12d
+            - cell "$157.2K" [ref=e236]:
+              - generic [ref=e239]: $157.2K
+            - cell "$655.3K" [ref=e240]:
+              - generic [ref=e242]: $655.3K
+            - cell "6" [ref=e243]:
+              - generic [ref=e245]: "6"
+            - cell "38.60%" [ref=e246]:
+              - generic [ref=e249]: 38.60%
+            - cell "0 0 0" [ref=e250]:
+              - generic [ref=e252]:
+                - text: "0"
+                - generic [ref=e253]:
+                  - generic [ref=e254]: "0"
+                  - generic [ref=e255]: "0"
+            - cell "$0" [ref=e256]:
+              - generic [ref=e257]: $0
+            - cell "$0.0006553" [ref=e258]:
+              - generic [ref=e260]: $0.0006553
+            - cell "0.00%" [ref=e261]:
+              - generic [ref=e262]: 0.00%
+            - cell "Buy 0" [ref=e263]:
+              - generic [ref=e266] [cursor=pointer]:
+                - generic [ref=e267]: Buy
+                - generic [ref=e268]: "0"
+          - row "4 404 0xe25...d89 38d $32.9K $137.0K 4 38.60% 0 0 0 $0 $0.0001370 0.00% Buy 0" [ref=e269]:
+            - cell "4 404 0xe25...d89" [ref=e270]:
+              - generic [ref=e272]:
+                - img [ref=e274] [cursor=pointer]
+                - generic [ref=e276]:
+                  - img [ref=e277]
+                  - generic [ref=e283]: "4"
+                - generic [ref=e284]:
+                  - generic [ref=e286]: "404"
+                  - paragraph [ref=e287] [cursor=pointer]:
+                    - generic [ref=e288]: 0xe25...d89
+            - cell "38d" [ref=e289]:
+              - generic [ref=e290]: 38d
+            - cell "$32.9K" [ref=e291]:
+              - generic [ref=e294]: $32.9K
+            - cell "$137.0K" [ref=e295]:
+              - generic [ref=e297]: $137.0K
+            - cell "4" [ref=e298]:
+              - generic [ref=e300]: "4"
+            - cell "38.60%" [ref=e301]:
+              - generic [ref=e304]: 38.60%
+            - cell "0 0 0" [ref=e305]:
+              - generic [ref=e307]:
+                - text: "0"
+                - generic [ref=e308]:
+                  - generic [ref=e309]: "0"
+                  - generic [ref=e310]: "0"
+            - cell "$0" [ref=e311]:
+              - generic [ref=e312]: $0
+            - cell "$0.0001370" [ref=e313]:
+              - generic [ref=e315]: $0.0001370
+            - cell "0.00%" [ref=e316]:
+              - generic [ref=e317]: 0.00%
+            - cell "Buy 0" [ref=e318]:
+              - generic [ref=e321] [cursor=pointer]:
+                - generic [ref=e322]: Buy
+                - generic [ref=e323]: "0"
+          - row "E E----------E 0x43b...A21 72d $168.0K $185.1K 5 38.60% 0 0 0 $0 $0.0001851 0.00% Buy 0" [ref=e324]:
+            - cell "E E----------E 0x43b...A21" [ref=e325]:
+              - generic [ref=e327]:
+                - img [ref=e329] [cursor=pointer]
+                - generic [ref=e331]:
+                  - img [ref=e332]
+                  - generic [ref=e338]: E
+                - generic [ref=e339]:
+                  - generic [ref=e341]: E----------E
+                  - paragraph [ref=e342] [cursor=pointer]:
+                    - generic [ref=e343]: 0x43b...A21
+            - cell "72d" [ref=e344]:
+              - generic [ref=e345]: 72d
+            - cell "$168.0K" [ref=e346]:
+              - generic [ref=e349]: $168.0K
+            - cell "$185.1K" [ref=e350]:
+              - generic [ref=e352]: $185.1K
+            - cell "5" [ref=e353]:
+              - generic [ref=e355]: "5"
+            - cell "38.60%" [ref=e356]:
+              - generic [ref=e359]: 38.60%
+            - cell "0 0 0" [ref=e360]:
+              - generic [ref=e362]:
+                - text: "0"
+                - generic [ref=e363]:
+                  - generic [ref=e364]: "0"
+                  - generic [ref=e365]: "0"
+            - cell "$0" [ref=e366]:
+              - generic [ref=e367]: $0
+            - cell "$0.0001851" [ref=e368]:
+              - generic [ref=e370]: $0.0001851
+            - cell "0.00%" [ref=e371]:
+              - generic [ref=e372]: 0.00%
+            - cell "Buy 0" [ref=e373]:
+              - generic [ref=e376] [cursor=pointer]:
+                - generic [ref=e377]: Buy
+                - generic [ref=e378]: "0"
+          - row "U U---U 0xb00...E74 72d $15.5K $17.5K 5 38.60% 0 0 0 $0 $0.00001759 0.00% Buy 0" [ref=e379]:
+            - cell "U U---U 0xb00...E74" [ref=e380]:
+              - generic [ref=e382]:
+                - img [ref=e384] [cursor=pointer]
+                - generic [ref=e386]:
+                  - img [ref=e387]
+                  - generic [ref=e393]: U
+                - generic [ref=e394]:
+                  - generic [ref=e396]: U---U
+                  - paragraph [ref=e397] [cursor=pointer]:
+                    - generic [ref=e398]: 0xb00...E74
+            - cell "72d" [ref=e399]:
+              - generic [ref=e400]: 72d
+            - cell "$15.5K" [ref=e401]:
+              - generic [ref=e404]: $15.5K
+            - cell "$17.5K" [ref=e405]:
+              - generic [ref=e407]: $17.5K
+            - cell "5" [ref=e408]:
+              - generic [ref=e410]: "5"
+            - cell "38.60%" [ref=e411]:
+              - generic [ref=e414]: 38.60%
+            - cell "0 0 0" [ref=e415]:
+              - generic [ref=e417]:
+                - text: "0"
+                - generic [ref=e418]:
+                  - generic [ref=e419]: "0"
+                  - generic [ref=e420]: "0"
+            - cell "$0" [ref=e421]:
+              - generic [ref=e422]: $0
+            - cell "$0.00001759" [ref=e423]:
+              - generic [ref=e425]: $0.00001759
+            - cell "0.00%" [ref=e426]:
+              - generic [ref=e427]: 0.00%
+            - cell "Buy 0" [ref=e428]:
+              - generic [ref=e431] [cursor=pointer]:
+                - generic [ref=e432]: Buy
+                - generic [ref=e433]: "0"
+          - row "B BTCP 0xc2E...be3 78d $338.4K $178.6K 5 38.60% 0 0 0 $0 $0.0001786 0.00% Buy 0" [ref=e434]:
+            - cell "B BTCP 0xc2E...be3" [ref=e435]:
+              - generic [ref=e437]:
+                - img [ref=e439] [cursor=pointer]
+                - generic [ref=e441]:
+                  - img [ref=e442]
+                  - generic [ref=e448]: B
+                - generic [ref=e449]:
+                  - generic [ref=e451]: BTCP
+                  - paragraph [ref=e452] [cursor=pointer]:
+                    - generic [ref=e453]: 0xc2E...be3
+            - cell "78d" [ref=e454]:
+              - generic [ref=e455]: 78d
+            - cell "$338.4K" [ref=e456]:
+              - generic [ref=e459]: $338.4K
+            - cell "$178.6K" [ref=e460]:
+              - generic [ref=e462]: $178.6K
+            - cell "5" [ref=e463]:
+              - generic [ref=e465]: "5"
+            - cell "38.60%" [ref=e466]:
+              - generic [ref=e469]: 38.60%
+            - cell "0 0 0" [ref=e470]:
+              - generic [ref=e472]:
+                - text: "0"
+                - generic [ref=e473]:
+                  - generic [ref=e474]: "0"
+                  - generic [ref=e475]: "0"
+            - cell "$0" [ref=e476]:
+              - generic [ref=e477]: $0
+            - cell "$0.0001786" [ref=e478]:
+              - generic [ref=e480]: $0.0001786
+            - cell "0.00%" [ref=e481]:
+              - generic [ref=e482]: 0.00%
+            - cell "Buy 0" [ref=e483]:
+              - generic [ref=e486] [cursor=pointer]:
+                - generic [ref=e487]: Buy
+                - generic [ref=e488]: "0"
+          - row "xzai.me 0x990...003 81d $1.9M $96.5M 13 37.60% 0 0 0 $0 $0.09655 0.00% Buy 0" [ref=e489]:
+            - cell "xzai.me 0x990...003" [ref=e490]:
+              - generic [ref=e492]:
+                - img [ref=e494] [cursor=pointer]
+                - img [ref=e497]
+                - generic [ref=e503]:
+                  - generic [ref=e505]: xzai.me
+                  - paragraph [ref=e506] [cursor=pointer]:
+                    - generic [ref=e507]: 0x990...003
+            - cell "81d" [ref=e508]:
+              - generic [ref=e509]: 81d
+            - cell "$1.9M" [ref=e510]:
+              - generic [ref=e513]: $1.9M
+            - cell "$96.5M" [ref=e514]:
+              - generic [ref=e516]: $96.5M
+            - cell "13" [ref=e517]:
+              - generic [ref=e519]: "13"
+            - cell "37.60%" [ref=e520]:
+              - generic [ref=e523]: 37.60%
+            - cell "0 0 0" [ref=e524]:
+              - generic [ref=e526]:
+                - text: "0"
+                - generic [ref=e527]:
+                  - generic [ref=e528]: "0"
+                  - generic [ref=e529]: "0"
+            - cell "$0" [ref=e530]:
+              - generic [ref=e531]: $0
+            - cell "$0.09655" [ref=e532]:
+              - generic [ref=e534]: $0.09655
+            - cell "0.00%" [ref=e535]:
+              - generic [ref=e536]: 0.00%
+            - cell "Buy 0" [ref=e537]:
+              - generic [ref=e540] [cursor=pointer]:
+                - generic [ref=e541]: Buy
+                - generic [ref=e542]: "0"
+          - row "海 海燕 0xECf...17e 81d $162.6K $602.5K 6 38.60% 0 0 0 $0 $0.0006025 0.00% Buy 0" [ref=e543]:
+            - cell "海 海燕 0xECf...17e" [ref=e544]:
+              - generic [ref=e546]:
+                - img [ref=e548] [cursor=pointer]
+                - generic [ref=e550]:
+                  - img [ref=e551]
+                  - generic [ref=e557]: 海
+                - generic [ref=e558]:
+                  - generic [ref=e560]: 海燕
+                  - paragraph [ref=e561] [cursor=pointer]:
+                    - generic [ref=e562]: 0xECf...17e
+            - cell "81d" [ref=e563]:
+              - generic [ref=e564]: 81d
+            - cell "$162.6K" [ref=e565]:
+              - generic [ref=e568]: $162.6K
+            - cell "$602.5K" [ref=e569]:
+              - generic [ref=e571]: $602.5K
+            - cell "6" [ref=e572]:
+              - generic [ref=e574]: "6"
+            - cell "38.60%" [ref=e575]:
+              - generic [ref=e578]: 38.60%
+            - cell "0 0 0" [ref=e579]:
+              - generic [ref=e581]:
+                - text: "0"
+                - generic [ref=e582]:
+                  - generic [ref=e583]: "0"
+                  - generic [ref=e584]: "0"
+            - cell "$0" [ref=e585]:
+              - generic [ref=e586]: $0
+            - cell "$0.0006025" [ref=e587]:
+              - generic [ref=e589]: $0.0006025
+            - cell "0.00%" [ref=e590]:
+              - generic [ref=e591]: 0.00%
+            - cell "Buy 0" [ref=e592]:
+              - generic [ref=e595] [cursor=pointer]:
+                - generic [ref=e596]: Buy
+                - generic [ref=e597]: "0"
+          - row "S STARFI 0x7f8...643 102d $23.1K $64.6K 5 38.60% 0 0 0 $0 $0.00006460 0.00% Buy 0" [ref=e598]:
+            - cell "S STARFI 0x7f8...643" [ref=e599]:
+              - generic [ref=e601]:
+                - img [ref=e603] [cursor=pointer]
+                - generic [ref=e605]:
+                  - img [ref=e606]
+                  - generic [ref=e612]: S
+                - generic [ref=e613]:
+                  - generic [ref=e615]: STARFI
+                  - paragraph [ref=e616] [cursor=pointer]:
+                    - generic [ref=e617]: 0x7f8...643
+            - cell "102d" [ref=e618]:
+              - generic [ref=e619]: 102d
+            - cell "$23.1K" [ref=e620]:
+              - generic [ref=e623]: $23.1K
+            - cell "$64.6K" [ref=e624]:
+              - generic [ref=e626]: $64.6K
+            - cell "5" [ref=e627]:
+              - generic [ref=e629]: "5"
+            - cell "38.60%" [ref=e630]:
+              - generic [ref=e633]: 38.60%
+            - cell "0 0 0" [ref=e634]:
+              - generic [ref=e636]:
+                - text: "0"
+                - generic [ref=e637]:
+                  - generic [ref=e638]: "0"
+                  - generic [ref=e639]: "0"
+            - cell "$0" [ref=e640]:
+              - generic [ref=e641]: $0
+            - cell "$0.00006460" [ref=e642]:
+              - generic [ref=e644]: $0.00006460
+            - cell "0.00%" [ref=e645]:
+              - generic [ref=e646]: 0.00%
+            - cell "Buy 0" [ref=e647]:
+              - generic [ref=e650] [cursor=pointer]:
+                - generic [ref=e651]: Buy
+                - generic [ref=e652]: "0"
