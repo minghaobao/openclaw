@@ -51,6 +51,19 @@ openclaw plugins install extensions/blockchain-pos
       "masterKey": "${OPENCLAW_WALLET_MASTER_KEY}",
       "defaultActorRole": "viewer"
     },
+    "pos": {
+      "chainId": "openclaw-pos-1",
+      "networkId": "openclaw-pos",
+      "role": "validator",
+      "composeFile": "docker-compose.pos.yml",
+      "minValidators": 2,
+      "ports": {
+        "p2p": 26656,
+        "rpc": 26657,
+        "rest": 1317,
+        "grpc": 9090
+      }
+    },
     "staking": {
       "contractAddress": "0x...",
       "minStakeAmount": "1"
@@ -105,6 +118,13 @@ openclaw blockchain stake history         # 历史记录
 # 配置查看
 openclaw blockchain config         # 查看配置
 openclaw blockchain config --json  # JSON格式输出
+
+# POS网络
+openclaw blockchain pos init
+openclaw blockchain pos start
+openclaw blockchain pos stop
+openclaw blockchain pos status
+openclaw blockchain pos validators
 
 # 钱包管理
 openclaw blockchain wallet list
@@ -179,6 +199,16 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"text": "查询区块 1"}' \
   http://localhost:18789/api/blockchain/assistant
+
+# POS网络状态
+curl -H "X-Gateway-Token: YOUR_TOKEN" \
+  http://localhost:18789/api/blockchain/pos/status
+
+# POS拓扑与验证者
+curl -H "X-Gateway-Token: YOUR_TOKEN" \
+  http://localhost:18789/api/blockchain/pos/topology
+curl -H "X-Gateway-Token: YOUR_TOKEN" \
+  http://localhost:18789/api/blockchain/pos/validators
 ```
 
 ### Web界面
@@ -244,6 +274,7 @@ extensions/blockchain-pos/
 ## 设计文档
 
 - [DESIGN.md](./DESIGN.md)
+- [DESIGN-POS.md](./DESIGN-POS.md)
 
 ## 安全注意事项
 

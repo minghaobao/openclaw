@@ -1,0 +1,10 @@
+minimum-gas-prices = "0aopenclaw"
+# 可根据链的fee模型调整最小gas价格
+
+[api]
+enable = true
+address = "tcp://0.0.0.0:1317"
+
+[grpc]
+enable = true
+address = "0.0.0.0:9090"

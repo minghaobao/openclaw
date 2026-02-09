@@ -1,0 +1,11 @@
+proxy_app = "tcp://127.0.0.1:26658"
+moniker = "openclaw-node"
+# seeds/persistent_peers 可以通过 POS_SEEDS / POS_PERSISTENT_PEERS 注入
+seeds = ""
+persistent_peers = ""
+
+[rpc]
+addr = "tcp://0.0.0.0:26657"
+
+[p2p]
+laddr = "tcp://0.0.0.0:26656"

@@ -1,4 +1,3 @@
-import { Wallet } from 'ethers';
 import type { BlockchainConfig } from '../config-schema.js';
 import type { PluginLogger } from '../shared/logger.js';
 import type { WalletAccount, WalletPermission, WalletRole } from './types.js';
@@ -34,6 +33,7 @@ export class WalletService {
       throw new Error('无效的私钥格式');
     }
     const masterKey = this.resolveMasterKey();
+    const { Wallet } = await import('ethers');
     const wallet = new Wallet(params.privateKey);
     const encrypted = encryptSecret(params.privateKey, masterKey);
     const account = await this.store.insertAccount({

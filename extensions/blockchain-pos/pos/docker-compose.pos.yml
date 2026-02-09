@@ -1,0 +1,112 @@
+version: "3.9"
+
+services:
+  seed-0:
+    build:
+      context: .
+      dockerfile: Dockerfile.ethermint
+    container_name: openclaw-pos-seed-0
+    environment:
+      - POS_NODE_ROLE=seed
+      - POS_NODE_NAME=seed-0
+      - POS_CHAIN_ID=${POS_CHAIN_ID:-openclaw-pos-1}
+    volumes:
+      - pos-seed-0:/var/lib/ethermint
+      - ./scripts:/opt/pos:ro
+      - ./config:/opt/pos/config:ro
+    ports:
+      - "${POS_SEED_P2P_PORT:-26656}:26656"
+      - "${POS_SEED_RPC_PORT:-26657}:26657"
+    networks:
+      - pos-net
+
+  validator-0:
+    build:
+      context: .
+      dockerfile: Dockerfile.ethermint
+    container_name: openclaw-pos-validator-0
+    environment:
+      - POS_NODE_ROLE=validator
+      - POS_NODE_NAME=validator-0
+      - POS_CHAIN_ID=${POS_CHAIN_ID:-openclaw-pos-1}
+    volumes:
+      - pos-validator-0:/var/lib/ethermint
+      - ./scripts:/opt/pos:ro
+      - ./config:/opt/pos/config:ro
+    ports:
+      - "${POS_VAL0_P2P_PORT:-26666}:26656"
+      - "${POS_VAL0_RPC_PORT:-26667}:26657"
+      - "${POS_VAL0_REST_PORT:-1317}:1317"
+      - "${POS_VAL0_GRPC_PORT:-9090}:9090"
+    networks:
+      - pos-net
+
+  validator-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.ethermint
+    container_name: openclaw-pos-validator-1
+    environment:
+      - POS_NODE_ROLE=validator
+      - POS_NODE_NAME=validator-1
+      - POS_CHAIN_ID=${POS_CHAIN_ID:-openclaw-pos-1}
+    volumes:
+      - pos-validator-1:/var/lib/ethermint
+      - ./scripts:/opt/pos:ro
+      - ./config:/opt/pos/config:ro
+    ports:
+      - "${POS_VAL1_P2P_PORT:-26676}:26656"
+      - "${POS_VAL1_RPC_PORT:-26677}:26657"
+      - "${POS_VAL1_REST_PORT:-1327}:1317"
+      - "${POS_VAL1_GRPC_PORT:-9100}:9090"
+    networks:
+      - pos-net
+
+  sentry-0:
+    build:
+      context: .
+      dockerfile: Dockerfile.ethermint
+    container_name: openclaw-pos-sentry-0
+    environment:
+      - POS_NODE_ROLE=sentry
+      - POS_NODE_NAME=sentry-0
+      - POS_CHAIN_ID=${POS_CHAIN_ID:-openclaw-pos-1}
+    volumes:
+      - pos-sentry-0:/var/lib/ethermint
+      - ./scripts:/opt/pos:ro
+      - ./config:/opt/pos/config:ro
+    ports:
+      - "${POS_SENTRY0_P2P_PORT:-26686}:26656"
+      - "${POS_SENTRY0_RPC_PORT:-26687}:26657"
+    networks:
+      - pos-net
+
+  sentry-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.ethermint
+    container_name: openclaw-pos-sentry-1
+    environment:
+      - POS_NODE_ROLE=sentry
+      - POS_NODE_NAME=sentry-1
+      - POS_CHAIN_ID=${POS_CHAIN_ID:-openclaw-pos-1}
+    volumes:
+      - pos-sentry-1:/var/lib/ethermint
+      - ./scripts:/opt/pos:ro
+      - ./config:/opt/pos/config:ro
+    ports:
+      - "${POS_SENTRY1_P2P_PORT:-26696}:26656"
+      - "${POS_SENTRY1_RPC_PORT:-26697}:26657"
+    networks:
+      - pos-net
+
+volumes:
+  pos-seed-0:
+  pos-validator-0:
+  pos-validator-1:
+  pos-sentry-0:
+  pos-sentry-1:
+
+networks:
+  pos-net:
+    driver: bridge

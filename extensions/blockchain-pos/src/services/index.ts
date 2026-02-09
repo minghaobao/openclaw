@@ -9,6 +9,7 @@ import { WalletService } from '../wallet/service.js';
 import { ExplorerService } from '../explorer/service.js';
 import { IntentRouter } from '../intent/router.js';
 import { AuditLogger } from '../audit/logger.js';
+import { PosNetworkManager } from '../pos/manager.js';
 
 export function createBlockchainServices(config: BlockchainConfig | undefined, logger: PluginLogger) {
   const docker = BlockchainDockerManager.fromConfig(config, logger);
@@ -20,6 +21,7 @@ export function createBlockchainServices(config: BlockchainConfig | undefined, l
   const explorer = new ExplorerService({ rpc, logger });
   const intent = new IntentRouter({ wallet, explorer, rpc });
   const audit = new AuditLogger(walletStore);
+  const pos = PosNetworkManager.fromConfig(config, logger);
 
-  return { docker, rpc, db, staking, wallet, explorer, intent, audit };
+  return { docker, rpc, db, staking, wallet, explorer, intent, audit, pos };
 }

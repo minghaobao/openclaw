@@ -11,6 +11,19 @@
       "masterKey": "${OPENCLAW_WALLET_MASTER_KEY}",
       "defaultActorRole": "viewer"
     },
+    "pos": {
+      "chainId": "openclaw-pos-1",
+      "networkId": "openclaw-pos",
+      "role": "validator",
+      "composeFile": "docker-compose.pos.yml",
+      "minValidators": 2,
+      "ports": {
+        "p2p": 26656,
+        "rpc": 26657,
+        "rest": 1317,
+        "grpc": 9090
+      }
+    },
     "staking": {
       "contractAddress": "0x1234567890123456789012345678901234567890",
       "minStakeAmount": "1"

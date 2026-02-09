@@ -124,9 +124,30 @@ All notable changes to the blockchain-pos extension will be documented in this f
 
 ---
 
+## [0.4.0] - 2026-02-09
+
+### 阶段9-10完成 - POS迁移与多节点支持
+
+#### Added
+- ✅ Ethermint POS 设计文档 (DESIGN-POS.md)
+- ✅ POS Docker 编排与脚本 (pos/*)
+- ✅ POS 管理器与CLI命令
+- ✅ POS Gateway API (status/topology/validators)
+- ✅ POS 测试用例 (pos-config/pos-compose/pos-manager)
+
+#### Features
+- 5节点拓扑 (引导/验证者/哨兵)
+- POS配置与多节点启动
+- 状态与拓扑查询
+#### Testing
+- `pnpm vitest "extensions/blockchain-pos"` 通过
+
+---
+
 ## 版本历史
 
 - **0.1.0** (2026-02-07): 阶段1 - 基础框架搭建
 - **0.2.0** (2026-02-07): 阶段2 - Docker容器化
 - **0.3.0** (2026-02-09): 阶段3-8 - 钱包/浏览器/对话接口
+- **0.4.0** (2026-02-09): 阶段9-10 - POS迁移与多节点
 - **1.0.0** (计划中): 功能完整版本

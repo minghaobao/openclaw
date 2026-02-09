@@ -403,4 +403,76 @@ export function registerBlockchainCommands(
         process.exit(1);
       }
     });
+
+  // ========== POS网络命令 ==========
+
+  const pos = blockchain
+    .command('pos')
+    .description('管理POS网络');
+
+  pos
+    .command('init')
+    .description('初始化POS网络')
+    .action(async () => {
+      try {
+        await services.pos.initNetwork();
+        logger.info('✅ POS网络初始化完成');
+      } catch (error) {
+        logger.error(`❌ 初始化失败: ${error}`);
+        process.exit(1);
+      }
+    });
+
+  pos
+    .command('start')
+    .description('启动POS网络')
+    .action(async () => {
+      try {
+        await services.pos.startNetwork();
+        logger.info('✅ POS网络已启动');
+      } catch (error) {
+        logger.error(`❌ 启动失败: ${error}`);
+        process.exit(1);
+      }
+    });
+
+  pos
+    .command('stop')
+    .description('停止POS网络')
+    .action(async () => {
+      try {
+        await services.pos.stopNetwork();
+        logger.info('✅ POS网络已停止');
+      } catch (error) {
+        logger.error(`❌ 停止失败: ${error}`);
+        process.exit(1);
+      }
+    });
+
+  pos
+    .command('status')
+    .description('查看POS网络状态')
+    .action(async () => {
+      try {
+        const status = await services.pos.getNetworkStatus();
+        console.log(JSON.stringify(status, null, 2));
+      } catch (error) {
+        logger.error(`❌ 查询失败: ${error}`);
+        process.exit(1);
+      }
+    });
+
+  pos
+    .command('validators')
+    .description('列出验证者节点')
+    .action(async () => {
+      try {
+        const status = await services.pos.getNetworkStatus();
+        const validators = status.nodes.filter((node) => node.role === 'validator');
+        console.log(JSON.stringify(validators, null, 2));
+      } catch (error) {
+        logger.error(`❌ 查询失败: ${error}`);
+        process.exit(1);
+      }
+    });
 }

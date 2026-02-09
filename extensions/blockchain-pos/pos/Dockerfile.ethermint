@@ -1,0 +1,9 @@
+FROM ghcr.io/tharsis/ethermint:latest
+
+RUN apk add --no-cache bash curl jq
+
+WORKDIR /ethermint
+
+EXPOSE 26656 26657 9090 1317
+
+ENTRYPOINT ["/bin/bash", "/opt/pos/start-pos.sh"]

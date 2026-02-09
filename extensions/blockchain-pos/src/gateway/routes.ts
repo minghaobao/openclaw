@@ -342,6 +342,70 @@ export function registerBlockchainRoutes(runtime: PluginRuntime): void {
     }
   });
 
+  // ========== POS网络端点 ==========
+
+  runtime.registerHttpRoute?.({
+    method: 'GET',
+    path: '/api/blockchain/pos/status',
+    handler: async (req, res) => {
+      try {
+        const actorId = resolveActorId(req);
+        await services.wallet.ensureActorRole(actorId, defaultRole);
+        await services.wallet.ensurePermission(actorId, 'chain.read');
+        const status = await services.pos.getNetworkStatus();
+        let chainInfo = null as null | {
+          blockNumber: number;
+          chainId: number;
+          gasPrice?: string;
+          peerCount?: number;
+        };
+        try {
+          chainInfo = await services.rpc.getBlockchainInfo();
+        } catch (error) {
+          logger.warn(`POS链RPC不可用: ${String(error)}`);
+        }
+        res.json({ ...status, chainInfo });
+      } catch (error) {
+        logger.error(`查询POS状态失败: ${error}`);
+        res.status(500).json({ error: 'Internal server error', message: String(error) });
+      }
+    }
+  });
+
+  runtime.registerHttpRoute?.({
+    method: 'GET',
+    path: '/api/blockchain/pos/topology',
+    handler: async (req, res) => {
+      try {
+        const actorId = resolveActorId(req);
+        await services.wallet.ensureActorRole(actorId, defaultRole);
+        await services.wallet.ensurePermission(actorId, 'chain.read');
+        const status = await services.pos.getNetworkStatus();
+        res.json({ chainId: status.chainId, nodes: status.nodes });
+      } catch (error) {
+        logger.error(`查询POS拓扑失败: ${error}`);
+        res.status(500).json({ error: 'Internal server error', message: String(error) });
+      }
+    }
+  });
+
+  runtime.registerHttpRoute?.({
+    method: 'GET',
+    path: '/api/blockchain/pos/validators',
+    handler: async (req, res) => {
+      try {
+        const actorId = resolveActorId(req);
+        await services.wallet.ensureActorRole(actorId, defaultRole);
+        await services.wallet.ensurePermission(actorId, 'chain.read');
+        const status = await services.pos.getNetworkStatus();
+        res.json({ validators: status.nodes.filter((node) => node.role === 'validator') });
+      } catch (error) {
+        logger.error(`查询POS验证者失败: ${error}`);
+        res.status(500).json({ error: 'Internal server error', message: String(error) });
+      }
+    }
+  });
+
   logger.info('✅ 区块链HTTP路由注册完成');
   logger.info('   - GET  /api/blockchain/status');
   logger.info('   - GET  /api/blockchain/stake');
@@ -356,6 +420,9 @@ export function registerBlockchainRoutes(runtime: PluginRuntime): void {
   logger.info('   - GET  /api/blockchain/explorer/tx');
   logger.info('   - GET  /api/blockchain/explorer/address');
   logger.info('   - POST /api/blockchain/assistant');
+  logger.info('   - GET  /api/blockchain/pos/status');
+  logger.info('   - GET  /api/blockchain/pos/topology');
+  logger.info('   - GET  /api/blockchain/pos/validators');
   logger.info('   - GET  /blockchain');
   logger.info('   - GET  /blockchain/wallet');
   logger.info('   - GET  /blockchain/explorer');

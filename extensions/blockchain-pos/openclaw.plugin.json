@@ -53,6 +53,74 @@
           }
         }
       },
+      "pos": {
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "type": "string",
+            "default": "openclaw-pos-1",
+            "description": "POS链ID"
+          },
+          "networkId": {
+            "type": "string",
+            "default": "openclaw-pos",
+            "description": "POS网络标识"
+          },
+          "role": {
+            "type": "string",
+            "default": "validator",
+            "description": "节点角色"
+          },
+          "composeFile": {
+            "type": "string",
+            "default": "docker-compose.pos.yml",
+            "description": "POS Compose配置文件"
+          },
+          "dataDir": {
+            "type": "string",
+            "default": "/var/lib/ethermint",
+            "description": "节点数据目录"
+          },
+          "seeds": {
+            "type": "string",
+            "description": "种子节点列表"
+          },
+          "persistentPeers": {
+            "type": "string",
+            "description": "持久节点列表"
+          },
+          "minValidators": {
+            "type": "number",
+            "default": 2,
+            "description": "最少验证者数量"
+          },
+          "ports": {
+            "type": "object",
+            "properties": {
+              "p2p": {
+                "type": "number",
+                "default": 26656,
+                "description": "P2P端口"
+              },
+              "rpc": {
+                "type": "number",
+                "default": 26657,
+                "description": "RPC端口"
+              },
+              "rest": {
+                "type": "number",
+                "default": 1317,
+                "description": "REST端口"
+              },
+              "grpc": {
+                "type": "number",
+                "default": 9090,
+                "description": "GRPC端口"
+              }
+            }
+          }
+        }
+      },
       "staking": {
         "type": "object",
         "properties": {

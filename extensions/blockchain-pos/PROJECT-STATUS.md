@@ -3,11 +3,11 @@
 **项目名称**: @openclaw/blockchain-pos
 **版本**: 0.2.0
 **最后更新**: 2026-02-09
-**状态**: ✅ 已完成 (阶段8已完成)
+**状态**: ✅ 已完成 (阶段10已完成)
 
 ---
 
-## 📊 总体进度: 100% (8/8阶段完成)
+## 📊 总体进度: 100% (10/10阶段完成)
 
 ```
 进度: [████████████████████████████████] 100%
@@ -20,6 +20,8 @@
 ✅ 阶段6: HTTP API完善 (100%)
 ✅ 阶段7: Web UI集成 (100%)
 ✅ 阶段8: 测试与文档 (100%)
+✅ 阶段9: 完整POS迁移 (100%)
+✅ 阶段10: 多节点网络支持 (100%)
 ```
 
 ---
@@ -75,11 +77,20 @@
 - ✅ 钱包/浏览器/意图识别测试
 - ✅ README与状态文档更新
 
+### 阶段9: 完整POS迁移 (已完成)
+- ✅ Ethermint 架构设计
+- ✅ POS 配置与脚本
+- ✅ POS 管理器实现
+
+### 阶段10: 多节点网络支持 (已完成)
+- ✅ 5节点编排 (引导/验证者/哨兵)
+- ✅ POS 网络状态查询
+
 ---
 
 ## 🎯 当前状态
 
-### 已创建文件: 46个
+### 已创建文件: 60个
 
 **插件核心** (12个):
 ```
@@ -113,7 +124,23 @@ test/
 └── docker-config.test.ts      ✅ Docker测试
 ```
 
-**服务实现** (16个):
+**POS配置** (9个):
+```
+pos/
+├── Dockerfile.ethermint       ✅ Ethermint镜像
+├── docker-compose.pos.yml     ✅ 多节点编排
+├── config/
+│   ├── genesis.json           ✅ 创世文件
+│   ├── config.toml            ✅ 共识配置
+│   └── app.toml               ✅ 应用配置
+└── scripts/
+    ├── init-pos.sh            ✅ 初始化脚本
+    ├── start-pos.sh           ✅ 启动脚本
+    ├── create-validator.sh    ✅ 验证者脚本
+    └── add-seeds.sh           ✅ 种子配置
+```
+
+**服务实现** (17个):
 ```
 src/
 ├── docker/manager.ts          ✅ 容器管理
@@ -130,28 +157,33 @@ src/
 ├── wallet/service.ts          ✅ 钱包服务
 ├── explorer/service.ts        ✅ 浏览器服务
 ├── intent/router.ts           ✅ 意图识别
-└── audit/logger.ts            ✅ 审计日志
+├── audit/logger.ts            ✅ 审计日志
+├── pos/manager.ts             ✅ POS管理器
+└── pos/types.ts               ✅ POS类型
 test/
 ├── docker-manager.test.ts     ✅ Docker管理测试
 ├── rpc-client.test.ts         ✅ RPC测试
 ├── staking-service.test.ts    ✅ 质押服务测试
 ├── database.test.ts           ✅ 数据库测试
 ├── intent.test.ts             ✅ 意图识别测试
-└── permissions.test.ts        ✅ 权限测试
+├── permissions.test.ts        ✅ 权限测试
+├── pos-config.test.ts         ✅ POS配置测试
+├── pos-compose.test.ts        ✅ POS编排测试
+└── pos-manager.test.ts        ✅ POS管理测试
 ```
 
 ### 代码统计
 
 | 指标 | 数值 |
 |------|------|
-| 文件总数 | 46 |
-| 代码行数 | ~2,800 |
-| TypeScript文件 | 28 |
-| 配置文件 | 4 |
-| Shell脚本 | 3 |
+| 文件总数 | 60 |
+| 代码行数 | ~3,200 |
+| TypeScript文件 | 32 |
+| 配置文件 | 7 |
+| Shell脚本 | 7 |
 | SQL脚本 | 1 |
-| 测试文件 | 8 |
-| 文档文件 | 6 |
+| 测试文件 | 11 |
+| 文档文件 | 7 |
 
 ### 测试覆盖
 
@@ -165,7 +197,10 @@ test/
 | database.test.ts | 2 | ✅ 通过 |
 | intent.test.ts | 5 | ✅ 通过 |
 | permissions.test.ts | 2 | ✅ 通过 |
-| **总计** | **28** | **✅ 通过** |
+| pos-config.test.ts | 2 | ✅ 通过 |
+| pos-compose.test.ts | 2 | ✅ 通过 |
+| pos-manager.test.ts | 1 | ✅ 通过 |
+| **总计** | **33** | **✅ 通过** |
 
 ---
 
@@ -173,7 +208,9 @@ test/
 
 ### 区块链层
 - **节点**: Geth 1.14.11 (Go-Ethereum)
+- **POS节点**: Ethermint (Cosmos SDK + CometBFT)
 - **共识**: Clique POA
+- **共识(POS)**: CometBFT
 - **EVM**: 完全兼容
 - **链ID**: 18789 (自定义)
 - **出块时间**: 5秒
@@ -331,6 +368,7 @@ test/
 - [README.md](./README.md) - 项目介绍和使用指南
 - [CHANGELOG.md](./CHANGELOG.md) - 变更日志
 - [DESIGN.md](./DESIGN.md) - 设计文档
+- [DESIGN-POS.md](./DESIGN-POS.md) - POS迁移设计
 - [STAGE1-REPORT.md](./STAGE1-REPORT.md) - 阶段1完成报告
 - [STAGE2-REPORT.md](./STAGE2-REPORT.md) - 阶段2完成报告
 - [docker/README.md](./docker/README.md) - Docker使用文档

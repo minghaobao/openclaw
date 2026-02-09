@@ -20,6 +20,23 @@ export const BlockchainConfigSchema = z.object({
     defaultActorRole: z.enum(['owner', 'admin', 'operator', 'viewer']).default('viewer').describe('默认访问角色')
   }).optional().describe('多账户钱包配置'),
 
+  pos: z.object({
+    chainId: z.string().default('openclaw-pos-1').describe('POS链ID'),
+    networkId: z.string().default('openclaw-pos').describe('POS网络标识'),
+    role: z.enum(['seed', 'validator', 'sentry']).default('validator').describe('节点角色'),
+    composeFile: z.string().default('docker-compose.pos.yml').describe('POS Compose配置文件'),
+    dataDir: z.string().default('/var/lib/ethermint').describe('节点数据目录'),
+    seeds: z.string().optional().describe('种子节点列表'),
+    persistentPeers: z.string().optional().describe('持久节点列表'),
+    minValidators: z.number().default(2).describe('最少验证者数量'),
+    ports: z.object({
+      p2p: z.number().default(26656).describe('P2P端口'),
+      rpc: z.number().default(26657).describe('RPC端口'),
+      rest: z.number().default(1317).describe('REST端口'),
+      grpc: z.number().default(9090).describe('GRPC端口')
+    }).optional().describe('端口配置')
+  }).optional().describe('POS网络配置'),
+
   staking: z.object({
     contractAddress: z.string().describe('质押合约地址'),
     minStakeAmount: z.string().default('1').describe('最小质押金额(ETH)')
