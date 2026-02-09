@@ -39,6 +39,20 @@
           }
         }
       },
+      "wallets": {
+        "type": "object",
+        "properties": {
+          "masterKey": {
+            "type": "string",
+            "description": "钱包主密钥(建议使用环境变量OPENCLAW_WALLET_MASTER_KEY)"
+          },
+          "defaultActorRole": {
+            "type": "string",
+            "default": "viewer",
+            "description": "默认访问角色"
+          }
+        }
+      },
       "staking": {
         "type": "object",
         "properties": {

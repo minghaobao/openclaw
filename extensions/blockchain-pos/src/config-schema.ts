@@ -15,6 +15,11 @@ export const BlockchainConfigSchema = z.object({
     address: z.string().optional().describe('钱包地址')
   }).optional().describe('钱包配置'),
 
+  wallets: z.object({
+    masterKey: z.string().optional().describe('钱包主密钥(建议使用环境变量OPENCLAW_WALLET_MASTER_KEY)'),
+    defaultActorRole: z.enum(['owner', 'admin', 'operator', 'viewer']).default('viewer').describe('默认访问角色')
+  }).optional().describe('多账户钱包配置'),
+
   staking: z.object({
     contractAddress: z.string().describe('质押合约地址'),
     minStakeAmount: z.string().default('1').describe('最小质押金额(ETH)')

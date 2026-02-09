@@ -75,6 +75,10 @@ describe('Docker配置文件验证', () => {
     expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS staking_records');
     expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS reward_claims');
     expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS node_status');
+    expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS wallet_accounts');
+    expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS wallet_permissions');
+    expect(sqlContent).toContain('CREATE TABLE IF NOT EXISTS wallet_audit_logs');
+    expect(sqlContent).not.toContain('wallet_tx_requests');
 
     // 验证索引
     expect(sqlContent).toContain('CREATE INDEX');

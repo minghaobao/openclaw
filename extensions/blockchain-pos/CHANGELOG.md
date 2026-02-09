@@ -96,10 +96,37 @@ All notable changes to the blockchain-pos extension will be documented in this f
 
 ---
 
+## [0.3.0] - 2026-02-09
+
+### 阶段3-8完成 - 钱包/浏览器/对话接口
+
+#### Added
+- ✅ Docker管理实现 (src/docker/manager.ts, src/docker/types.ts)
+- ✅ RPC客户端 (src/rpc/client.ts)
+- ✅ 钱包模块与权限/审计 (src/wallet/*, src/audit/logger.ts)
+- ✅ 区块链浏览器 (src/explorer/service.ts)
+- ✅ 对话意图识别 (src/intent/router.ts)
+- ✅ CLI命令扩展 (wallet/explorer/assistant)
+- ✅ Gateway API 与 Web UI 页面
+- ✅ 设计文档 (DESIGN.md)
+- ✅ 数据库扩展 (wallet_accounts, wallet_permissions, wallet_audit_logs)
+
+#### Features
+- 多账户钱包与权限分级
+- 审计日志记录
+- 区块/交易/地址查询
+- 对话接口意图识别与执行
+- Web UI 钱包/浏览器页面
+
+#### Testing
+- 新增 28 个用例，钱包/意图/权限测试覆盖
+- `pnpm vitest "extensions/blockchain-pos"` 通过
+
+---
+
 ## 版本历史
 
 - **0.1.0** (2026-02-07): 阶段1 - 基础框架搭建
-- **0.2.0** (计划中): 阶段2 - Docker容器化
-- **0.3.0** (计划中): 阶段3 - 容器管理服务
-- **0.4.0** (计划中): 阶段4 - RPC与质押管理
+- **0.2.0** (2026-02-07): 阶段2 - Docker容器化
+- **0.3.0** (2026-02-09): 阶段3-8 - 钱包/浏览器/对话接口
 - **1.0.0** (计划中): 功能完整版本

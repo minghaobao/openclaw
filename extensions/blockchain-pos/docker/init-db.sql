@@ -1,6 +1,9 @@
 -- OpenClaw区块链POS扩展 - 数据库初始化脚本
 -- 创建时间: 2026-02-07
 
+-- UUID支持
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- ============================================
 -- 质押记录表
 -- ============================================
@@ -123,6 +126,65 @@ FROM reward_claims
 GROUP BY wallet_address;
 
 COMMENT ON VIEW rewards_summary IS '奖励领取汇总视图';
+
+-- ============================================
+-- 钱包账户表
+-- ============================================
+CREATE TABLE IF NOT EXISTS wallet_accounts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(64) NOT NULL,
+    address VARCHAR(42) NOT NULL UNIQUE,
+    encrypted_private_key TEXT NOT NULL,
+    is_default BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_wallet_accounts_address ON wallet_accounts(address);
+CREATE INDEX IF NOT EXISTS idx_wallet_accounts_created_at ON wallet_accounts(created_at DESC);
+
+COMMENT ON TABLE wallet_accounts IS '钱包账户表';
+
+-- ============================================
+-- 钱包权限表
+-- ============================================
+CREATE TABLE IF NOT EXISTS wallet_permissions (
+    actor_id VARCHAR(128) PRIMARY KEY,
+    role VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+COMMENT ON TABLE wallet_permissions IS '钱包访问权限表';
+
+-- ============================================
+-- 审计日志表
+-- ============================================
+CREATE TABLE IF NOT EXISTS wallet_audit_logs (
+    id SERIAL PRIMARY KEY,
+    actor_id VARCHAR(128) NOT NULL,
+    action VARCHAR(64) NOT NULL,
+    target VARCHAR(128),
+    result VARCHAR(20) NOT NULL,
+    metadata JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_wallet_audit_actor ON wallet_audit_logs(actor_id);
+CREATE INDEX IF NOT EXISTS idx_wallet_audit_created_at ON wallet_audit_logs(created_at DESC);
+
+COMMENT ON TABLE wallet_audit_logs IS '钱包审计日志';
+
+-- 复用更新时间触发器
+CREATE TRIGGER update_wallet_accounts_updated_at
+    BEFORE UPDATE ON wallet_accounts
+    FOR EACH ROW
+    EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_wallet_permissions_updated_at
+    BEFORE UPDATE ON wallet_permissions
+    FOR EACH ROW
+    EXECUTE FUNCTION update_updated_at_column();
 
 -- ============================================
 -- 初始化完成

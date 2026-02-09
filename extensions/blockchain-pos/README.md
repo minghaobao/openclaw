@@ -7,13 +7,13 @@ OpenClaw区块链节点扩展 - 提供EVM兼容的POS区块链节点,支持质�
 **当前版本**: 0.1.0 (开发中)
 
 - ✅ **阶段1**: 基础插件框架搭建 (已完成)
-- ⏳ **阶段2**: Docker容器化区块链节点 (进行中)
-- ⏳ **阶段3**: 容器管理服务
-- ⏳ **阶段4**: RPC客户端与质押管理
-- ⏳ **阶段5**: CLI命令集成
-- ⏳ **阶段6**: Gateway HTTP端点
-- ⏳ **阶段7**: Web UI集成
-- ⏳ **阶段8**: 测试与文档
+- ✅ **阶段2**: Docker容器化区块链节点 (已完成)
+- ✅ **阶段3**: 容器管理服务 (已完成)
+- ✅ **阶段4**: RPC客户端与质押管理 (已完成)
+- ✅ **阶段5**: CLI命令集成 (已完成)
+- ✅ **阶段6**: Gateway HTTP端点 (已完成)
+- ✅ **阶段7**: Web UI集成 (已完成)
+- ✅ **阶段8**: 测试与文档 (已完成)
 
 ## 功能特性
 
@@ -47,6 +47,10 @@ openclaw plugins install extensions/blockchain-pos
       "privateKey": "${BLOCKCHAIN_PRIVATE_KEY}",
       "address": "0x..."
     },
+    "wallets": {
+      "masterKey": "${OPENCLAW_WALLET_MASTER_KEY}",
+      "defaultActorRole": "viewer"
+    },
     "staking": {
       "contractAddress": "0x...",
       "minStakeAmount": "1"
@@ -73,6 +77,9 @@ openclaw plugins install extensions/blockchain-pos
 # 钱包私钥(必需)
 export BLOCKCHAIN_PRIVATE_KEY="0x..."
 
+# 钱包主密钥(必需,用于加密私钥)
+export OPENCLAW_WALLET_MASTER_KEY="changeme"
+
 # 数据库密码(可选,使用默认值)
 export DB_PASSWORD="changeme"
 ```
@@ -98,6 +105,20 @@ openclaw blockchain stake history         # 历史记录
 # 配置查看
 openclaw blockchain config         # 查看配置
 openclaw blockchain config --json  # JSON格式输出
+
+# 钱包管理
+openclaw blockchain wallet list
+openclaw blockchain wallet import --name main --private-key 0x...
+openclaw blockchain wallet set-default <accountId>
+openclaw blockchain wallet audit --limit 20
+
+# 区块链浏览器
+openclaw blockchain explorer block 123
+openclaw blockchain explorer tx 0x...
+openclaw blockchain explorer address 0x...
+
+# 对话接口
+openclaw blockchain assistant "查询区块 123"
 ```
 
 ### HTTP API
@@ -128,11 +149,43 @@ curl -X POST \
 # 查询历史记录
 curl -H "X-Gateway-Token: YOUR_TOKEN" \
   "http://localhost:18789/api/blockchain/history?limit=20"
+
+# 钱包账户列表
+curl -H "X-Gateway-Token: YOUR_TOKEN" \
+  http://localhost:18789/api/blockchain/wallet/accounts
+
+# 导入钱包
+curl -X POST \
+  -H "X-Gateway-Token: YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "main", "privateKey": "0x..."}' \
+  http://localhost:18789/api/blockchain/wallet/import
+
+# 设置默认钱包
+curl -X POST \
+  -H "X-Gateway-Token: YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"accountId": "uuid"}' \
+  http://localhost:18789/api/blockchain/wallet/default
+
+# 区块链浏览器查询
+curl http://localhost:18789/api/blockchain/explorer/block?number=1
+curl http://localhost:18789/api/blockchain/explorer/tx?hash=0x...
+curl http://localhost:18789/api/blockchain/explorer/address?address=0x...
+
+# 对话接口
+curl -X POST \
+  -H "X-Gateway-Token: YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "查询区块 1"}' \
+  http://localhost:18789/api/blockchain/assistant
 ```
 
 ### Web界面
 
-访问 `http://localhost:18789/blockchain` 查看节点仪表板(阶段7实现)。
+访问 `http://localhost:18789/blockchain` 查看节点仪表板。  
+访问 `http://localhost:18789/blockchain/wallet` 管理钱包。  
+访问 `http://localhost:18789/blockchain/explorer` 查询区块链数据。
 
 ## 技术栈
 
@@ -188,15 +241,20 @@ extensions/blockchain-pos/
     └── *.test.ts
 ```
 
+## 设计文档
+
+- [DESIGN.md](./DESIGN.md)
+
 ## 安全注意事项
 
 ⚠️ **重要提示**:
 
 1. **私钥管理**: 私钥必须通过环境变量加载,绝不提交到代码仓库
-2. **访问控制**: HTTP端点强制要求Gateway Token认证
-3. **网络隔离**: 默认配置仅监听本地,生产环境需配置防火墙
-4. **定期备份**: 备份钱包和数据库数据
-5. **容器安全**: Docker容器以非root用户运行
+2. **主密钥**: 使用 `OPENCLAW_WALLET_MASTER_KEY` 加密私钥
+3. **访问控制**: HTTP端点强制要求Gateway Token认证
+4. **网络隔离**: 默认配置仅监听本地,生产环境需配置防火墙
+5. **定期备份**: 备份钱包和数据库数据
+6. **容器安全**: Docker容器以非root用户运行
 
 ## 故障排查
 
@@ -245,13 +303,13 @@ openclaw blockchain stake deposit 1.0 --verbose
 ## 路线图
 
 - [x] 阶段1: 基础框架
-- [ ] 阶段2: Docker容器
-- [ ] 阶段3: 容器管理
-- [ ] 阶段4: RPC与质押
-- [ ] 阶段5: CLI完善
-- [ ] 阶段6: HTTP API
-- [ ] 阶段7: Web UI
-- [ ] 阶段8: 测试文档
+- [x] 阶段2: Docker容器
+- [x] 阶段3: 容器管理
+- [x] 阶段4: RPC与质押
+- [x] 阶段5: CLI完善
+- [x] 阶段6: HTTP API
+- [x] 阶段7: Web UI
+- [x] 阶段8: 测试文档
 - [ ] 阶段9: 完整POS迁移
 - [ ] 阶段10: 多节点网络支持
 

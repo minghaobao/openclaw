@@ -19,6 +19,10 @@ describe('BlockchainConfigSchema', () => {
         privateKey: '0x1234567890abcdef',
         address: '0xabcdef1234567890'
       },
+      wallets: {
+        masterKey: 'master-key',
+        defaultActorRole: 'admin'
+      },
       staking: {
         contractAddress: '0x123456',
         minStakeAmount: '10'
@@ -31,6 +35,7 @@ describe('BlockchainConfigSchema', () => {
     expect(result.rpcUrl).toBe('http://localhost:8545');
     expect(result.chainId).toBe(1);
     expect(result.wallet?.privateKey).toBe('0x1234567890abcdef');
+    expect(result.wallets?.defaultActorRole).toBe('admin');
     expect(result.staking?.minStakeAmount).toBe('10');
   });
 
