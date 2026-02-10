@@ -8,6 +8,7 @@ import {
 import Link from 'next/link'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { useCases } from '@/lib/constants'
+import { useCasesData } from '@/lib/translations'
 import { fadeInUp } from '@/lib/animations'
 import { useLanguage, getTranslation } from '@/lib/useLanguage'
 import { useCasesTexts } from '@/lib/translations'
@@ -26,6 +27,17 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export function UseCaseGrid() {
   const { language } = useLanguage()
 
+  // Map use cases with their translations
+  const translatedUseCases = useCases.map((useCase, index) => {
+    const translationData = useCasesData[index]
+    return {
+      ...useCase,
+      title: language === 'en' ? translationData.titleEn : translationData.titleZh,
+      subtitle: language === 'en' ? translationData.subtitleEn : translationData.subtitleZh,
+      value: language === 'en' ? translationData.valueEn : translationData.valueZh,
+    }
+  })
+
   return (
     <Section>
       <SectionHeader
@@ -35,7 +47,7 @@ export function UseCaseGrid() {
       />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {useCases.map((useCase) => {
+        {translatedUseCases.map((useCase) => {
           const Icon = iconMap[useCase.icon]
           return (
             <motion.div key={useCase.id} variants={fadeInUp}>

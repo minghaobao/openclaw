@@ -6,10 +6,24 @@ import { Section } from '@/components/ui/section'
 import { UseCaseCard } from '@/components/use-cases/use-case-card'
 import { CTASection } from '@/components/home/cta-section'
 import { useCases } from '@/lib/constants'
+import { useCasesData } from '@/lib/translations'
 import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 export default function UseCasesPage() {
   const { language } = useLanguage()
+
+  // Create translated use cases by merging constants with translations
+  const translatedUseCases = useCases.map((useCase, index) => {
+    const translationData = useCasesData[index]
+    return {
+      ...useCase,
+      title: language === 'en' ? translationData.titleEn : translationData.titleZh,
+      subtitle: language === 'en' ? translationData.subtitleEn : translationData.subtitleZh,
+      pain: language === 'en' ? translationData.painEn : translationData.painZh,
+      action: language === 'en' ? translationData.actionEn : translationData.actionZh,
+      value: language === 'en' ? translationData.valueEn : translationData.valueZh,
+    }
+  })
 
   return (
     <>
@@ -23,12 +37,12 @@ export default function UseCasesPage() {
         <div className="mx-auto max-w-7xl text-center">
           <motion.div variants={fadeInUp}>
             <span className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Use Cases
+              {getTranslation('Use Cases', '场景案例', language)}
             </span>
           </motion.div>
           <motion.h1 variants={fadeInUp} className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl">
             {getTranslation('8 Intelligent', '8 大智能', language)}
-            <span className="text-primary">{getTranslation('Scenario Cases', '场景案例', language)}</span>
+            <span className="text-primary"> {getTranslation('Scenario Cases', '场景案例', language)}</span>
           </motion.h1>
           <motion.p variants={fadeInUp} className="mt-6 text-lg text-text-secondary max-w-2xl mx-auto">
             {getTranslation(
@@ -43,7 +57,7 @@ export default function UseCasesPage() {
       {/* Use case cards */}
       <Section>
         <div className="space-y-24">
-          {useCases.map((useCase, index) => (
+          {translatedUseCases.map((useCase, index) => (
             <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
           ))}
         </div>

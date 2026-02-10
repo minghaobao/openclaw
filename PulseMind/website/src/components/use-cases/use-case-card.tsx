@@ -9,9 +9,6 @@ import {
 import { fadeInUp } from '@/lib/animations'
 import { useLanguage, getTranslation } from '@/lib/useLanguage'
 import { useCasesTexts } from '@/lib/translations'
-import type { useCases } from '@/lib/constants'
-
-type UseCase = typeof useCases[number]
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Radar, Shield, AlertTriangle, Target,
@@ -19,7 +16,15 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 }
 
 interface UseCaseCardProps {
-  useCase: UseCase
+  useCase: {
+    id: string
+    icon: string
+    title: string
+    subtitle: string
+    pain: string
+    action: string
+    value: string
+  }
   index: number
 }
 
