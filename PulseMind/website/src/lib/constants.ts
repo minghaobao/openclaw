@@ -123,23 +123,23 @@ export const industries = {
 export const teamMembers = [
   {
     name: 'Peter Chen',
-    role: 'CEO & Co-founder',
-    bio: '连续创业者，15年企业 AI 落地经验',
+    role: { en: 'CEO & Co-founder', zh: 'CEO & 联合创始人' },
+    bio: { en: 'Serial entrepreneur with 15 years of enterprise AI implementation experience', zh: '连续创业者，15年企业 AI 落地经验' },
   },
   {
     name: 'Alex Wang',
-    role: 'CTO & Co-founder',
-    bio: '前大厂技术总监，分布式系统专家',
+    role: { en: 'CTO & Co-founder', zh: 'CTO & 联合创始人' },
+    bio: { en: 'Former tech director at major tech companies, distributed systems expert', zh: '前大厂技术总监，分布式系统专家' },
   },
   {
     name: 'Lisa Zhang',
-    role: 'Head of Product',
-    bio: '资深产品经理，专注 B2B SaaS',
+    role: { en: 'Head of Product', zh: '产品负责人' },
+    bio: { en: 'Senior product manager focused on B2B SaaS', zh: '资深产品经理，专注 B2B SaaS' },
   },
   {
     name: 'David Liu',
-    role: 'Head of AI Research',
-    bio: 'NLP 博士，多篇顶会论文',
+    role: { en: 'Head of AI Research', zh: 'AI 研究负责人' },
+    bio: { en: 'PhD in NLP with multiple top-tier conference publications', zh: 'NLP 博士，多篇顶会论文' },
   },
 ] as const
 

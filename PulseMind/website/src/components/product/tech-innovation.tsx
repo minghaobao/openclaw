@@ -4,50 +4,97 @@ import { motion } from 'framer-motion'
 import { Shield, Activity, FileCode } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
-const innovations = [
+const getInnovations = (language: 'en' | 'zh') => [
   {
     icon: Shield,
     number: 'I',
-    title: 'Gateway 统一控制平面',
-    description: '企业级入口，统一管理所有 AI Agent 的权限、流量和审计。',
+    title: getTranslation('Gateway Unified Control Plane', 'Gateway 统一控制平面', language),
+    description: getTranslation(
+      'Enterprise-grade entry point to unify permissions, traffic, and auditing for all AI Agents',
+      '企业级入口，统一管理所有 AI Agent 的权限、流量和审计。',
+      language
+    ),
     features: [
-      { label: '入口权限', desc: '基于角色的细粒度访问控制' },
-      { label: '全链路审计', desc: '每一次 Agent 调用全程可追溯' },
-      { label: '多模型适配', desc: '一个接口对接 DeepSeek/GPT/Claude 等' },
+      { 
+        label: getTranslation('Entry Permissions', '入口权限', language), 
+        desc: getTranslation('Role-based fine-grained access control', '基于角色的细粒度访问控制', language) 
+      },
+      { 
+        label: getTranslation('End-to-end Audit', '全链路审计', language), 
+        desc: getTranslation('Every Agent call is fully traceable', '每一次 Agent 调用全程可追溯', language) 
+      },
+      { 
+        label: getTranslation('Multi-model Adaptation', '多模型适配', language), 
+        desc: getTranslation('One interface for DeepSeek/GPT/Claude etc.', '一个接口对接 DeepSeek/GPT/Claude 等', language) 
+      },
     ],
   },
   {
     icon: Activity,
     number: 'II',
-    title: '主动唤醒心跳机制',
-    description: 'Agent 不再被动等待，而是按设定节奏主动扫描、分析、上报。',
+    title: getTranslation('Active Wakeup Heartbeat Mechanism', '主动唤醒心跳机制', language),
+    description: getTranslation(
+      'Agents no longer wait passively; they actively scan, analyze, and report at a set rhythm',
+      'Agent 不再被动等待，而是按设定节奏主动扫描、分析、上报。',
+      language
+    ),
     features: [
-      { label: 'Wake', desc: '定时/事件触发唤醒 Agent' },
-      { label: 'Scan', desc: '多源数据扫描与异常检测' },
-      { label: 'Report', desc: '结构化报告自动推送' },
+      { 
+        label: 'Wake', 
+        desc: getTranslation('Scheduled/event-triggered Agent activation', '定时/事件触发唤醒 Agent', language) 
+      },
+      { 
+        label: 'Scan', 
+        desc: getTranslation('Multi-source data scanning and anomaly detection', '多源数据扫描与异常检测', language) 
+      },
+      { 
+        label: 'Report', 
+        desc: getTranslation('Structured reports auto-pushed', '结构化报告自动推送', language) 
+      },
     ],
   },
   {
     icon: FileCode,
     number: 'III',
-    title: '受控模板与向导配置',
-    description: '无代码创建 Agent，SKILL.md 模板引擎 + 容器沙箱执行。',
+    title: getTranslation('Controlled Templates & Wizard Configuration', '受控模板与向导配置', language),
+    description: getTranslation(
+      'Create Agents without code using SKILL.md template engine and containerized sandbox execution',
+      '无代码创建 Agent，SKILL.md 模板引擎 + 容器沙箱执行。',
+      language
+    ),
     features: [
-      { label: 'SKILL.md', desc: '声明式 Agent 能力定义模板' },
-      { label: '容器沙箱', desc: 'Docker/K8s 安全隔离执行环境' },
-      { label: '3分钟配置', desc: '向导式界面零代码创建 Agent' },
+      { 
+        label: 'SKILL.md', 
+        desc: getTranslation('Declarative Agent capability definition template', '声明式 Agent 能力定义模板', language) 
+      },
+      { 
+        label: getTranslation('Container Sandbox', '容器沙箱', language), 
+        desc: getTranslation('Docker/K8s secure isolated execution environment', 'Docker/K8s 安全隔离执行环境', language) 
+      },
+      { 
+        label: getTranslation('3-min Setup', '3分钟配置', language), 
+        desc: getTranslation('Wizard-based zero-code Agent creation', '向导式界面零代码创建 Agent', language) 
+      },
     ],
   },
 ]
 
 export function TechInnovation() {
+  const { language } = useLanguage()
+  const innovations = getInnovations(language as 'en' | 'zh')
+
   return (
     <Section>
       <SectionHeader
-        badge="技术创新"
-        title="三大核心技术创新"
-        subtitle="构建企业级 AI Agent 基础设施的三大支柱"
+        badge={getTranslation('Technical Innovation', '技术创新', language as 'en' | 'zh')}
+        title={getTranslation('Three Core Technical Innovations', '三大核心技术创新', language as 'en' | 'zh')}
+        subtitle={getTranslation(
+          'Three pillars for building enterprise-grade AI Agent infrastructure',
+          '构建企业级 AI Agent 基础设施的三大支柱',
+          language as 'en' | 'zh'
+        )}
       />
 
       <div className="space-y-12">

@@ -4,14 +4,21 @@ import { motion } from 'framer-motion'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
 import { teamMembers } from '@/lib/constants'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 export function TeamSection() {
+  const { language } = useLanguage()
+
   return (
     <Section>
       <SectionHeader
-        badge="核心团队"
-        title="打造 PulseMind 的人"
-        subtitle="来自顶级企业的资深工程师与产品专家"
+        badge={getTranslation('Core Team', '核心团队', language as 'en' | 'zh')}
+        title={getTranslation('The People Behind PulseMind', '打造 PulseMind 的人', language as 'en' | 'zh')}
+        subtitle={getTranslation(
+          'Senior engineers and product experts from top enterprises',
+          '来自顶级企业的资深工程师与产品专家',
+          language as 'en' | 'zh'
+        )}
       />
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -26,8 +33,12 @@ export function TeamSection() {
               {member.name.charAt(0)}
             </div>
             <h3 className="font-semibold text-lg">{member.name}</h3>
-            <p className="mt-1 text-sm text-primary">{member.role}</p>
-            <p className="mt-3 text-sm text-text-secondary leading-relaxed">{member.bio}</p>
+            <p className="mt-1 text-sm text-primary">
+              {language === 'zh' ? member.role.zh : member.role.en}
+            </p>
+            <p className="mt-3 text-sm text-text-secondary leading-relaxed">
+              {language === 'zh' ? member.bio.zh : member.bio.en}
+            </p>
           </motion.div>
         ))}
       </div>

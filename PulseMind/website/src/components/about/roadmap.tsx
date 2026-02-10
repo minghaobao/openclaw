@@ -5,25 +5,48 @@ import { Check, Loader, Clock } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
 import { roadmapPhases } from '@/lib/constants'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
-const statusConfig = {
-  completed: { icon: Check, color: 'text-green-400', bg: 'bg-green-400/10 border-green-400/30', label: '已完成' },
-  current: { icon: Loader, color: 'text-primary', bg: 'bg-primary/10 border-primary/30', label: '进行中' },
-  upcoming: { icon: Clock, color: 'text-text-secondary', bg: 'bg-surface border-border', label: '规划中' },
-}
+const getStatusConfig = (language: 'en' | 'zh') => ({
+  completed: { 
+    icon: Check, 
+    color: 'text-green-400', 
+    bg: 'bg-green-400/10 border-green-400/30', 
+    label: getTranslation('Completed', '已完成', language) 
+  },
+  current: { 
+    icon: Loader, 
+    color: 'text-primary', 
+    bg: 'bg-primary/10 border-primary/30', 
+    label: getTranslation('In Progress', '进行中', language) 
+  },
+  upcoming: { 
+    icon: Clock, 
+    color: 'text-text-secondary', 
+    bg: 'bg-surface border-border', 
+    label: getTranslation('Planned', '规划中', language) 
+  },
+})
 
 export function Roadmap() {
+  const { language } = useLanguage()
+  const statusConfig = getStatusConfig(language as 'en' | 'zh')
+
   return (
     <Section id="roadmap">
       <SectionHeader
-        badge="发展路线"
-        title="产品路线图"
-        subtitle="从 MVP 到 Agent OS，三步构建 AI 智能体生态"
+        badge={getTranslation('Development Roadmap', '发展路线', language as 'en' | 'zh')}
+        title={getTranslation('Product Roadmap', '产品路线图', language as 'en' | 'zh')}
+        subtitle={getTranslation(
+          'Three steps to build AI agent ecosystem from MVP to Agent OS',
+          '从 MVP 到 Agent OS，三步构建 AI 智能体生态',
+          language as 'en' | 'zh'
+        )}
       />
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {roadmapPhases.map((phase) => {
-          const cfg = statusConfig[phase.status]
+          const cfg = statusConfig[phase.status as keyof typeof statusConfig]
           return (
             <motion.div
               key={phase.phase}

@@ -4,21 +4,49 @@ import { motion } from 'framer-motion'
 import { Server, Lock, BarChart3, Layers } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
-const features = [
-  { icon: Server, label: '统一入口', desc: '所有 Agent 通过 Gateway 统一调度' },
-  { icon: Lock, label: '权限管控', desc: 'RBAC + API Key + IP 白名单' },
-  { icon: BarChart3, label: '用量监控', desc: '实时 Token 消耗、调用频率仪表盘' },
-  { icon: Layers, label: '多模型路由', desc: '智能路由到最优模型' },
+const getFeatures = (language: 'en' | 'zh') => [
+  { 
+    icon: Server, 
+    label: getTranslation('Unified Entry', '统一入口', language), 
+    desc: getTranslation('All Agents scheduled through Gateway', '所有 Agent 通过 Gateway 统一调度', language) 
+  },
+  { 
+    icon: Lock, 
+    label: getTranslation('Permission Control', '权限管控', language), 
+    desc: getTranslation('RBAC + API Key + IP Whitelist', 'RBAC + API Key + IP 白名单', language) 
+  },
+  { 
+    icon: BarChart3, 
+    label: getTranslation('Usage Monitoring', '用量监控', language), 
+    desc: getTranslation('Real-time token consumption and call frequency dashboard', '实时 Token 消耗、调用频率仪表盘', language) 
+  },
+  { 
+    icon: Layers, 
+    label: getTranslation('Multi-model Routing', '多模型路由', language), 
+    desc: getTranslation('Smart routing to optimal models', '智能路由到最优模型', language) 
+  },
 ]
 
 export function GatewayVisual() {
+  const { language } = useLanguage()
+  const features = getFeatures(language as 'en' | 'zh')
+
   return (
     <Section>
       <SectionHeader
         badge="PulseMind Gateway"
-        title="企业 AI 的统一控制中心"
-        subtitle="一个 Gateway 管理所有 Agent，安全、可控、可审计"
+        title={getTranslation(
+          'Unified Control Center for Enterprise AI',
+          '企业 AI 的统一控制中心',
+          language as 'en' | 'zh'
+        )}
+        subtitle={getTranslation(
+          'One Gateway manages all Agents, secure, controllable, and auditable',
+          '一个 Gateway 管理所有 Agent，安全、可控、可审计',
+          language as 'en' | 'zh'
+        )}
       />
 
       {/* Gateway diagram */}

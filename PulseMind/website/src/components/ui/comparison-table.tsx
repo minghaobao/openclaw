@@ -4,37 +4,38 @@ import { motion } from 'framer-motion'
 import { Check, X, Minus } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
+import { comparisonTableData } from '@/lib/translations'
 
 interface ComparisonRow {
-  feature: string
-  pulsemind: 'yes' | 'no' | 'partial'
-  others: 'yes' | 'no' | 'partial'
+  featureEn: string
+  featureZh: string
+  pulsemind: boolean | 'partial'
+  traditional: boolean | 'partial'
 }
 
-const rows: ComparisonRow[] = [
-  { feature: '无代码 Agent 配置', pulsemind: 'yes', others: 'partial' },
-  { feature: '主动唤醒心跳机制', pulsemind: 'yes', others: 'no' },
-  { feature: '全链路审计追溯', pulsemind: 'yes', others: 'partial' },
-  { feature: '私有化部署', pulsemind: 'yes', others: 'partial' },
-  { feature: '多模型自由切换', pulsemind: 'yes', others: 'no' },
-  { feature: '行业场景模板', pulsemind: 'yes', others: 'partial' },
-  { feature: '幻觉防护机制', pulsemind: 'yes', others: 'no' },
-  { feature: '企业级安全认证', pulsemind: 'yes', others: 'partial' },
-]
-
-function StatusIcon({ status }: { status: 'yes' | 'no' | 'partial' }) {
-  if (status === 'yes') return <Check className="h-5 w-5 text-primary" />
-  if (status === 'no') return <X className="h-5 w-5 text-red-400" />
+function StatusIcon({ status }: { status: boolean | 'partial' }) {
+  if (status === true) return <Check className="h-5 w-5 text-primary" />
+  if (status === false) return <X className="h-5 w-5 text-red-400" />
   return <Minus className="h-5 w-5 text-yellow-400" />
 }
 
 export function ComparisonTable() {
+  const { language } = useLanguage()
+
+  const rows: ComparisonRow[] = comparisonTableData.features.map(f => ({
+    featureEn: f.en,
+    featureZh: f.zh,
+    pulsemind: f.pulsemind ? true : false,
+    traditional: f.traditional ? true : false,
+  }))
+
   return (
     <Section>
       <SectionHeader
-        badge="对比分析"
-        title="为什么选择 PulseMind"
-        subtitle="与传统 AI 平台的全方位对比"
+        badge={getTranslation(comparisonTableData.titleEn, comparisonTableData.titleZh, language)}
+        title={getTranslation(comparisonTableData.subtitleEn, comparisonTableData.subtitleZh, language)}
+        subtitle={getTranslation('With traditional AI platforms, comprehensive feature comparison', '与传统 AI 平台的全方位对比', language)}
       />
 
       <motion.div
@@ -45,25 +46,27 @@ export function ComparisonTable() {
           <thead>
             <tr className="border-b border-border bg-surface">
               <th className="px-6 py-4 text-left text-sm font-semibold text-text-secondary">
-                功能对比
+                {getTranslation('Feature Comparison', '功能对比', language)}
               </th>
               <th className="px-6 py-4 text-center text-sm font-semibold text-primary">
                 PulseMind
               </th>
               <th className="px-6 py-4 text-center text-sm font-semibold text-text-secondary">
-                传统平台
+                {getTranslation('Traditional Platform', '传统平台', language)}
               </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
               <tr
-                key={row.feature}
+                key={i}
                 className={`border-b border-border/50 ${
                   i % 2 === 0 ? 'bg-background' : 'bg-surface/30'
                 }`}
               >
-                <td className="px-6 py-4 text-sm">{row.feature}</td>
+                <td className="px-6 py-4 text-sm">
+                  {getTranslation(row.featureEn, row.featureZh, language)}
+                </td>
                 <td className="px-6 py-4">
                   <div className="flex justify-center">
                     <StatusIcon status={row.pulsemind} />
@@ -71,7 +74,7 @@ export function ComparisonTable() {
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex justify-center">
-                    <StatusIcon status={row.others} />
+                    <StatusIcon status={row.traditional} />
                   </div>
                 </td>
               </tr>

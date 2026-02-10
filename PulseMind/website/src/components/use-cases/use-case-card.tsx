@@ -7,6 +7,8 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { fadeInUp } from '@/lib/animations'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
+import { useCasesTexts } from '@/lib/translations'
 import type { useCases } from '@/lib/constants'
 
 type UseCase = typeof useCases[number]
@@ -22,6 +24,7 @@ interface UseCaseCardProps {
 }
 
 export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
+  const { language } = useLanguage()
   const Icon = iconMap[useCase.icon]
 
   return (
@@ -47,19 +50,25 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
 
         {/* Pain */}
         <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-5">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">痛点</div>
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+            {getTranslation(useCasesTexts.painLabel.en, useCasesTexts.painLabel.zh, language)}
+          </div>
           <p className="text-sm text-text-secondary leading-relaxed">{useCase.pain}</p>
         </div>
 
         {/* Action */}
         <div className="rounded-xl border border-accent-blue/20 bg-accent-blue/5 p-5">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent-blue">AI 动作</div>
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent-blue">
+            {getTranslation(useCasesTexts.actionLabel.en, useCasesTexts.actionLabel.zh, language)}
+          </div>
           <p className="text-sm text-text-secondary leading-relaxed">{useCase.action}</p>
         </div>
 
         {/* Value */}
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">价值产出</div>
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            {getTranslation(useCasesTexts.valueLabel.en, useCasesTexts.valueLabel.zh, language)}
+          </div>
           <p className="text-sm font-medium text-white">{useCase.value}</p>
         </div>
       </div>
@@ -81,12 +90,20 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
           <div className="p-6 space-y-3">
             <div className="flex items-center gap-2 mb-4">
               <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs text-primary font-mono">Agent Running...</span>
+              <span className="text-xs text-primary font-mono">
+                {getTranslation('Agent Running...', 'Agent 运行中...', language)}
+              </span>
             </div>
             {[
-              `[Scan] 正在扫描 ${useCase.title} 数据源...`,
-              '[Process] AI 分析与结构化处理中...',
-              `[Output] 生成${useCase.title}报告`,
+              language === 'en'
+                ? `[Scan] Scanning ${useCase.title} data sources...`
+                : `[Scan] 正在扫描 ${useCase.title} 数据源...`,
+              language === 'en'
+                ? '[Process] AI analysis and structured processing...'
+                : '[Process] AI 分析与结构化处理中...',
+              language === 'en'
+                ? `[Output] Generate ${useCase.title} report`
+                : `[Output] 生成${useCase.title}报告`,
             ].map((line, i) => (
               <div key={i} className="flex items-start gap-2 rounded bg-background/50 px-3 py-2">
                 <span className="text-xs text-text-secondary font-mono">{`0${i + 1}`}</span>

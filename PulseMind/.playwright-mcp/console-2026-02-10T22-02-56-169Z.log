@@ -252,3 +252,30 @@ Import trace:
     ./PulseMind/website/src/app/page.tsx @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
 [ 2394035ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh?_rsc=kw9md:0
 [ 2394147ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh:0
+[ 3452872ms] [ERROR] ./PulseMind/website/src/lib/constants.ts:146:1
+Parsing ecmascript source code failed
+  144 | ] as const/
+  145 |
+> 146 | export const roadmapPhases = [
+      | ^^^^^^
+  147 |   {
+  148 |     phase: 'Phase 1',
+  149 |     title: 'MVP',
+
+Expression expected
+
+Import traces:
+  Client Component Browser:
+    ./PulseMind/website/src/lib/constants.ts [Client Component Browser]
+    ./PulseMind/website/src/components/home/industry-tabs.tsx [Client Component Browser]
+    ./PulseMind/website/src/components/home/industry-tabs.tsx [Server Component]
+    ./PulseMind/website/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./PulseMind/website/src/lib/constants.ts [Client Component SSR]
+    ./PulseMind/website/src/components/home/industry-tabs.tsx [Client Component SSR]
+    ./PulseMind/website/src/components/home/industry-tabs.tsx [Server Component]
+    ./PulseMind/website/src/app/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 3497286ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh?_rsc=kw9md:0
+[ 3497414ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh?_rsc=kw9md:0
+[ 3497516ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh:0
