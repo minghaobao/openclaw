@@ -7,8 +7,11 @@ import { TechInnovation } from '@/components/product/tech-innovation'
 import { ComparisonTable } from '@/components/ui/comparison-table'
 import { SecurityStack } from '@/components/product/security-stack'
 import { CTASection } from '@/components/home/cta-section'
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 export default function ProductPage() {
+  const { language } = useLanguage()
+
   return (
     <>
       {/* Product Hero */}
@@ -34,7 +37,11 @@ export default function ProductPage() {
             variants={fadeInUp}
             className="mt-6 text-lg text-text-secondary max-w-2xl mx-auto"
           >
-            企业 AI 智能体的统一控制平面。一个平台管理所有 Agent 的生命周期、权限、安全与审计。
+            {getTranslation(
+              'A unified control plane for enterprise AI agents. One platform to manage the lifecycle, permissions, security and audit of all Agents.',
+              '企业 AI 智能体的统一控制平面。一个平台管理所有 Agent 的生命周期、权限、安全与审计。',
+              language
+            )}
           </motion.p>
         </div>
       </motion.section>

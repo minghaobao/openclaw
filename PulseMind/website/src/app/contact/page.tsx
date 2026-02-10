@@ -4,26 +4,36 @@ import { motion } from 'framer-motion'
 import { Mail, MessageSquare, Clock } from 'lucide-react'
 import { fadeInUp, staggerContainer } from '@/lib/animations'
 import { ContactForm } from '@/components/ui/contact-form'
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: '邮件联系',
-    value: 'hello@pulsemind.ai',
-  },
-  {
-    icon: MessageSquare,
-    label: '微信咨询',
-    value: '扫码添加商务微信',
-  },
-  {
-    icon: Clock,
-    label: '响应时间',
-    value: '1 个工作日内回复',
-  },
-]
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 export default function ContactPage() {
+  const { language } = useLanguage()
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: getTranslation('Email Contact', '邮件联系', language),
+      value: 'hello@pulsemind.ai',
+    },
+    {
+      icon: MessageSquare,
+      label: getTranslation('WeChat Consultation', '微信咨询', language),
+      value: getTranslation('Scan to add business WeChat', '扫码添加商务微信', language),
+    },
+    {
+      icon: Clock,
+      label: getTranslation('Response Time', '响应时间', language),
+      value: getTranslation('Reply within 1 business day', '1 个工作日内回复', language),
+    },
+  ]
+
+  const promises = [
+    getTranslation('Respond within 1 business day', '1 个工作日内响应', language),
+    getTranslation('Free 30-minute product demo', '免费 30 分钟产品演示', language),
+    getTranslation('Dedicated solution consultant', '专属解决方案顾问', language),
+    getTranslation('14 days free trial', '14 天免费试用', language),
+  ]
+
   return (
     <motion.div
       initial="hidden"
@@ -38,10 +48,15 @@ export default function ContactPage() {
             Contact
           </span>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">
-            预约<span className="text-primary">演示</span>
+            {getTranslation('Schedule a', '预约', language)}
+            <span className="text-primary">{getTranslation('Demo', '演示', language)}</span>
           </h1>
           <p className="mt-4 text-lg text-text-secondary max-w-xl mx-auto">
-            留下您的联系信息，我们将在 1 个工作日内与您联系，安排一对一产品演示。
+            {getTranslation(
+              'Leave your contact information and we will contact you within 1 business day to schedule a one-on-one product demo.',
+              '留下您的联系信息，我们将在 1 个工作日内与您联系，安排一对一产品演示。',
+              language
+            )}
           </p>
         </motion.div>
 
@@ -51,7 +66,9 @@ export default function ContactPage() {
             variants={fadeInUp}
             className="lg:col-span-3 rounded-xl border border-border bg-surface p-8"
           >
-            <h2 className="text-xl font-semibold mb-6">填写预约信息</h2>
+            <h2 className="text-xl font-semibold mb-6">
+              {getTranslation('Fill in booking information', '填写预约信息', language)}
+            </h2>
             <ContactForm />
           </motion.div>
 
@@ -78,14 +95,11 @@ export default function ContactPage() {
 
             {/* Promise card */}
             <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
-              <h3 className="font-semibold text-primary mb-3">我们承诺</h3>
+              <h3 className="font-semibold text-primary mb-3">
+                {getTranslation('Our Promise', '我们承诺', language)}
+              </h3>
               <ul className="space-y-2">
-                {[
-                  '1 个工作日内响应',
-                  '免费 30 分钟产品演示',
-                  '专属解决方案顾问',
-                  '14 天免费试用',
-                ].map((item) => (
+                {promises.map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-text-secondary">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                     {item}

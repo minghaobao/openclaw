@@ -7,17 +7,20 @@ import { ArchitectureDiagram } from '@/components/technology/architecture-diagra
 import { PipelineFlow } from '@/components/technology/pipeline-flow'
 import { DeploymentTiers } from '@/components/technology/deployment-tiers'
 import { CTASection } from '@/components/home/cta-section'
-
-const modelSupport = [
-  { name: 'DeepSeek', type: '开源推理', badge: 'Open Source' },
-  { name: 'Llama 3', type: '私有化部署', badge: 'Self-Hosted' },
-  { name: 'GPT-4o', type: '云端调用', badge: 'Cloud API' },
-  { name: 'Claude 3.5', type: '云端调用', badge: 'Cloud API' },
-  { name: '通义千问', type: '国产大模型', badge: 'Domestic' },
-  { name: '文心一言', type: '国产大模型', badge: 'Domestic' },
-]
+import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 export default function TechnologyPage() {
+  const { language } = useLanguage()
+
+  const modelSupport = [
+    { name: 'DeepSeek', type: getTranslation('Open Source Inference', '开源推理', language), badge: 'Open Source' },
+    { name: 'Llama 3', type: getTranslation('Private Deployment', '私有化部署', language), badge: 'Self-Hosted' },
+    { name: 'GPT-4o', type: getTranslation('Cloud API', '云端调用', language), badge: 'Cloud API' },
+    { name: 'Claude 3.5', type: getTranslation('Cloud API', '云端调用', language), badge: 'Cloud API' },
+    { name: getTranslation('Qwen', '通义千问', language), type: getTranslation('Domestic LLM', '国产大模型', language), badge: 'Domestic' },
+    { name: getTranslation('Ernie', '文心一言', language), type: getTranslation('Domestic LLM', '国产大模型', language), badge: 'Domestic' },
+  ]
+
   return (
     <>
       {/* Hero */}
@@ -34,10 +37,16 @@ export default function TechnologyPage() {
             </span>
           </motion.div>
           <motion.h1 variants={fadeInUp} className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl">
-            技术<span className="text-primary">架构</span>方案
+            {getTranslation('Technical', '技术', language)}
+            <span className="text-primary">{getTranslation('Architecture', '架构', language)}</span>
+            {getTranslation(' Solution', '方案', language)}
           </motion.h1>
           <motion.p variants={fadeInUp} className="mt-6 text-lg text-text-secondary max-w-2xl mx-auto">
-            从架构设计到部署运维，全栈技术方案支撑企业级 AI Agent 平台
+            {getTranslation(
+              'From architecture design to deployment operations, a full-stack technical solution supporting enterprise-grade AI Agent platforms.',
+              '从架构设计到部署运维，全栈技术方案支撑企业级 AI Agent 平台',
+              language
+            )}
           </motion.p>
         </div>
       </motion.section>
@@ -48,9 +57,9 @@ export default function TechnologyPage() {
       {/* Model support */}
       <Section>
         <SectionHeader
-          badge="模型生态"
-          title="多模型适配层"
-          subtitle="统一接口，自由切换主流大语言模型"
+          badge={getTranslation('Model Ecosystem', '模型生态', language)}
+          title={getTranslation('Multi-Model Adaptation Layer', '多模型适配层', language)}
+          subtitle={getTranslation('Unified interface, freely switch mainstream large language models', '统一接口，自由切换主流大语言模型', language)}
         />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {modelSupport.map((model) => (
