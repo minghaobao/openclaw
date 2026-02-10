@@ -13,7 +13,8 @@ export function ArchitecturePreview() {
   const layers = [
     {
       icon: Rss,
-      label: 'Source Layer',
+      labelEn: 'Source Layer',
+      labelZh: '源层',
       titleEn: 'Data Source Layer',
       titleZh: '数据源层',
       itemsEn: ['News Media', 'Policy Files', 'Industry Reports', 'Social Media', 'Enterprise Data'],
@@ -23,7 +24,8 @@ export function ArchitecturePreview() {
     },
     {
       icon: Brain,
-      label: 'Core Engine',
+      labelEn: 'Core Engine',
+      labelZh: '引擎层',
       titleEn: 'Intelligence Engine',
       titleZh: '智能引擎层',
       itemsEn: ['NLP Parsing', 'Event Clustering', 'Impact Analysis', 'Knowledge Graph', 'Multi-Model Reasoning'],
@@ -33,9 +35,10 @@ export function ArchitecturePreview() {
     },
     {
       icon: Rocket,
-      label: 'Action Layer',
-      titleEn: 'Action Layer',
-      titleZh: '行动层',
+      labelEn: 'Action Layer',
+      labelZh: '行动层',
+      titleEn: 'Action Output Layer',
+      titleZh: '行动输出层',
       itemsEn: ['Structured Reports', 'Real-time Alerts', 'Decision Suggestions', 'Workflow Triggers', 'API Integration'],
       itemsZh: ['结构化报告', '实时预警', '决策建议', '工作流触发', 'API 集成'],
       color: 'green-400',
@@ -54,7 +57,7 @@ export function ArchitecturePreview() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {layers.map((layer, index) => (
           <motion.div
-            key={layer.label}
+            key={layer.labelEn}
             variants={fadeInUp}
             className={`group relative rounded-xl border p-8 transition-all duration-300 hover:scale-[1.02] ${layer.colorClass}`}
           >
@@ -67,7 +70,7 @@ export function ArchitecturePreview() {
             <div className="mb-6">
               <layer.icon className="h-8 w-8 mb-3" />
               <div className="text-xs font-mono uppercase tracking-wider opacity-60">
-                {layer.label}
+                {getTranslation(layer.labelEn, layer.labelZh, language)}
               </div>
               <h3 className="mt-1 text-xl font-semibold text-white">
                 {getTranslation(layer.titleEn, layer.titleZh, language)}

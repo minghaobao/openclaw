@@ -41,17 +41,17 @@ const getInnovations = (language: 'en' | 'zh') => [
       language
     ),
     features: [
-      { 
-        label: 'Wake', 
-        desc: getTranslation('Scheduled/event-triggered Agent activation', '定时/事件触发唤醒 Agent', language) 
+      {
+        label: getTranslation('Wake', '唤醒', language),
+        desc: getTranslation('Scheduled/event-triggered Agent activation', '定时/事件触发唤醒 Agent', language)
       },
-      { 
-        label: 'Scan', 
-        desc: getTranslation('Multi-source data scanning and anomaly detection', '多源数据扫描与异常检测', language) 
+      {
+        label: getTranslation('Scan', '扫描', language),
+        desc: getTranslation('Multi-source data scanning and anomaly detection', '多源数据扫描与异常检测', language)
       },
-      { 
-        label: 'Report', 
-        desc: getTranslation('Structured reports auto-pushed', '结构化报告自动推送', language) 
+      {
+        label: getTranslation('Report', '上报', language),
+        desc: getTranslation('Structured reports auto-pushed', '结构化报告自动推送', language)
       },
     ],
   },
@@ -65,9 +65,9 @@ const getInnovations = (language: 'en' | 'zh') => [
       language
     ),
     features: [
-      { 
-        label: 'SKILL.md', 
-        desc: getTranslation('Declarative Agent capability definition template', '声明式 Agent 能力定义模板', language) 
+      {
+        label: getTranslation('SKILL.md', 'SKILL.md', language),
+        desc: getTranslation('Declarative Agent capability definition template', '声明式 Agent 能力定义模板', language)
       },
       { 
         label: getTranslation('Container Sandbox', '容器沙箱', language), 

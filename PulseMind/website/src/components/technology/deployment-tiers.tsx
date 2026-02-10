@@ -10,12 +10,12 @@ const getTiers = (language: 'en' | 'zh') => [
   {
     icon: Monitor,
     title: getTranslation('Single Node Deployment', '单机部署', language),
-    subtitle: 'Single Node',
+    subtitle: getTranslation('Single Node', '单机', language),
     desc: getTranslation('Suitable for POC validation and quick trials by small teams', '适合 POC 验证和小型团队快速试用', language),
     specs: [
       getTranslation('1 Server', '1 台服务器', language),
       getTranslation('4 Cores / 8GB RAM', '4 核 / 8GB RAM', language),
-      'Docker Compose',
+      getTranslation('Docker Compose', 'Docker Compose', language),
       getTranslation('30 min deployment', '30 分钟部署', language)
     ],
     badge: getTranslation('Quick Start', '快速上手', language),
@@ -24,12 +24,12 @@ const getTiers = (language: 'en' | 'zh') => [
   {
     icon: Server,
     title: getTranslation('Small Cluster Deployment', '小集群部署', language),
-    subtitle: 'Small Cluster',
+    subtitle: getTranslation('Small Cluster', '小集群', language),
     desc: getTranslation('Suitable for medium enterprises production environment with high availability support', '适合中型企业生产环境，支持高可用', language),
     specs: [
       getTranslation('3~5 Servers', '3~5 台服务器', language),
       getTranslation('16 Cores / 32GB RAM', '16 核 / 32GB RAM', language),
-      'K8s / Docker Swarm',
+      getTranslation('K8s / Docker Swarm', 'K8s / Docker Swarm', language),
       getTranslation('Failover support', '支持故障转移', language)
     ],
     badge: getTranslation('Recommended', '推荐方案', language),
@@ -38,12 +38,12 @@ const getTiers = (language: 'en' | 'zh') => [
   {
     icon: Cloud,
     title: getTranslation('High Availability Deployment', '高可用部署', language),
-    subtitle: 'High Availability',
+    subtitle: getTranslation('High Availability', '高可用', language),
     desc: getTranslation('Suitable for large enterprises with 99.99% SLA and auto scaling', '适合大型企业，99.99% SLA，自动扩缩容', language),
     specs: [
       getTranslation('10+ Servers', '10+ 台服务器', language),
       getTranslation('Auto elastic scaling', '自动弹性扩容', language),
-      'K8s + Istio',
+      getTranslation('K8s + Istio', 'K8s + Istio', language),
       getTranslation('Multi-active disaster recovery', '多活容灾', language)
     ],
     badge: getTranslation('Enterprise', '企业级', language),
