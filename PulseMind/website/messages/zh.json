@@ -1,0 +1,291 @@
+{
+  "nav": {
+    "home": "首页",
+    "product": "产品",
+    "useCases": "场景案例",
+    "technology": "技术方案",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "demo": "预约演示"
+  },
+  "hero": {
+    "badge": "AI-Powered Enterprise Platform",
+    "title": "Enterprise Agent Gateway",
+    "subtitle": "为企业构建安全、可控的 AI 智能体基础设施",
+    "cta1": "预约演示",
+    "cta2": "了解更多",
+    "stats": {
+      "scenarios": "场景模板",
+      "setup": "快速配置",
+      "availability": "服务可用性"
+    }
+  },
+  "pain": {
+    "badge": "为什么选择 PulseMind",
+    "title": "从被动噪点到主动资产化",
+    "subtitle": "让信息从成本中心变成利润中心",
+    "before": "Before",
+    "after": "After",
+    "beforeItems": [
+      "信息碎片化，手动搜集耗时",
+      "分析靠经验，覆盖面有限",
+      "报告滞后，无法实时响应",
+      "知识孤岛，无法有效复用"
+    ],
+    "afterItems": [
+      "AI 全网扫描，自动聚合",
+      "多模型分析，结构化输出",
+      "实时监控，分级推送预警",
+      "私有知识库，智能 RAG 问答"
+    ]
+  },
+  "valueProps": {
+    "badge": "核心优势",
+    "title": "三大价值主张",
+    "subtitle": "让每一个企业都能拥有自己的 AI 智能体军团",
+    "props": [
+      {
+        "title": "无代码门槛",
+        "description": "可视化向导配置，业务人员 3 分钟即可创建 AI Agent，无需编写一行代码"
+      },
+      {
+        "title": "极速配置",
+        "description": "预置 8 大场景模板，SKILL.md 模板引擎快速定义 Agent 行为，开箱即用"
+      },
+      {
+        "title": "结果导向",
+        "description": "不只是信息聚合，更是行动建议。从数据到洞察到决策，闭环交付价值"
+      }
+    ]
+  },
+  "architecture": {
+    "badge": "产品架构",
+    "title": "三层智能架构",
+    "subtitle": "Source → Engine → Action，从数据到决策的完整闭环"
+  },
+  "useCases": {
+    "badge": "场景案例",
+    "title": "8 大智能场景",
+    "subtitle": "覆盖企业市场洞察、风险管理、销售赋能等核心业务场景",
+    "scenarios": [
+      {
+        "title": "竞品动态日报",
+        "subtitle": "Competitor Intelligence",
+        "pain": "信息分散在数十个渠道，分析师每天花 3 小时手动搜集，仍遗漏关键动态",
+        "action": "AI 全网扫描 → 自动聚类 → 生成结构化日报，实时推送到企业微信/钉钉",
+        "value": "节省 80% 情报搜集时间，遗漏率从 40% 降至 5%"
+      },
+      {
+        "title": "政策与宏观环境监控",
+        "subtitle": "Policy Monitoring",
+        "pain": "政策发布分散在各部委网站，解读滞后，无法及时评估业务影响",
+        "action": "持续监控政策源 → NLP 解读 → 关联业务影响评估 → 分级预警",
+        "value": "政策响应时间从 3 天缩短至 2 小时"
+      },
+      {
+        "title": "风险预警与分级管理",
+        "subtitle": "Risk Warning",
+        "pain": "风险信号淹没在海量信息中，无法有效分级和快速响应",
+        "action": "多源信号采集 → AI 分级评估 → 关联分析 → 自动触发响应工作流",
+        "value": "风险识别准确率提升 60%，平均响应时间缩短 75%"
+      },
+      {
+        "title": "渠道机会与销售线索",
+        "subtitle": "Sales Lead Radar",
+        "pain": "销售线索分散在多个平台，无法统一管理和优先级排序",
+        "action": "全渠道线索聚合 → AI 评分 → 智能分配 → 跟进提醒",
+        "value": "线索转化率提升 35%，销售效率提升 50%"
+      },
+      {
+        "title": "老板早报与高管决策",
+        "subtitle": "Executive Decision",
+        "pain": "高管每天需要浏览大量报告，无法快速获得关键决策信息",
+        "action": "多维数据聚合 → AI 摘要 → 个性化早报 → 决策建议",
+        "value": "高管每日信息处理时间减少 70%，决策质量显著提升"
+      },
+      {
+        "title": "投研事件驱动分析",
+        "subtitle": "Investment Research",
+        "pain": "市场事件影响判断依赖经验，分析覆盖面有限，反应滞后",
+        "action": "事件检测 → 历史关联 → 影响量化 → 投资建议生成",
+        "value": "事件响应速度提升 10 倍，分析覆盖面扩大 5 倍"
+      },
+      {
+        "title": "大宗商品专题跟踪",
+        "subtitle": "Commodity Supply Chain",
+        "pain": "大宗商品价格波动受多因素影响，供应链信息碎片化",
+        "action": "供应链全链路监控 → 价格预测模型 → 库存优化建议",
+        "value": "采购成本降低 8-15%，库存周转率提升 25%"
+      },
+      {
+        "title": "私有知识库与 RAG",
+        "subtitle": "Internal Knowledge Base",
+        "pain": "企业知识散落在文档、邮件、聊天中，新人上手慢，经验无法复用",
+        "action": "自动知识抽取 → 向量化存储 → RAG 问答 → 持续学习",
+        "value": "知识检索效率提升 90%，新人培训周期缩短 60%"
+      }
+    ]
+  },
+  "industries": {
+    "badge": "行业覆盖",
+    "title": "多行业深度适配",
+    "subtitle": "从传统制造到金融投研，PulseMind 适配各行业场景需求",
+    "tabs": {
+      "traditional": {
+        "label": "传统行业",
+        "description": "制造、零售、物流等传统行业的数字化转型",
+        "features": ["供应链智能监控", "市场动态追踪", "风险预警系统", "自动化报告"]
+      },
+      "investment": {
+        "label": "投研交易",
+        "description": "金融机构、投资公司的智能化研究与交易辅助",
+        "features": ["事件驱动分析", "量化信号生成", "研报自动撰写", "合规监控"]
+      },
+      "commodity": {
+        "label": "大宗商品",
+        "description": "大宗商品贸易、期货市场的全链路智能分析",
+        "features": ["价格预测模型", "供应链追踪", "库存优化", "套期保值建议"]
+      }
+    }
+  },
+  "cta": {
+    "title": "准备好让 AI 成为您的",
+    "highlight": "增长引擎",
+    "subtitle": "预约一对一演示，了解 PulseMind 如何为您的团队赋能",
+    "cta1": "预约演示",
+    "cta2": "下载技术白皮书"
+  },
+  "product": {
+    "hero": {
+      "badge": "Product",
+      "title": "PulseMind Gateway",
+      "subtitle": "企业 AI 智能体的统一控制平面。一个平台管理所有 Agent 的生命周期、权限、安全与审计"
+    },
+    "gateway": {
+      "badge": "PulseMind Gateway",
+      "title": "企业 AI 的统一控制中心",
+      "subtitle": "一个 Gateway 管理所有 Agent，安全、可控、可审计",
+      "features": [
+        { "label": "统一入口", "desc": "所有 Agent 通过 Gateway 统一调度" },
+        { "label": "权限管控", "desc": "RBAC + API Key + IP 白名单" },
+        { "label": "用量监控", "desc": "实时 Token 消耗、调用频率仪表盘" },
+        { "label": "多模型路由", "desc": "智能路由到最优模型" }
+      ]
+    },
+    "innovations": {
+      "badge": "技术创新",
+      "title": "三大核心技术创新",
+      "subtitle": "构建企业级 AI Agent 基础设施的三大支柱"
+    },
+    "comparison": {
+      "badge": "对比分析",
+      "title": "为什么选择 PulseMind",
+      "subtitle": "与传统 AI 平台的全方位对比"
+    },
+    "security": {
+      "badge": "安全治理",
+      "title": "企业级安全保障",
+      "subtitle": "从部署到运行，全方位安全治理体系"
+    }
+  },
+  "technology": {
+    "hero": {
+      "badge": "Technology",
+      "title": "技术架构方案",
+      "subtitle": "从架构设计到部署运维，全栈技术方案支撑企业级 AI Agent 平台"
+    },
+    "architecture": {
+      "badge": "系统架构",
+      "title": "三层架构全景图",
+      "subtitle": "模块化设计，每一层独立可扩展"
+    },
+    "pipeline": {
+      "badge": "NewsOps 流水线",
+      "title": "智能信息处理流水线",
+      "subtitle": "从原始数据到可行动洞察的全自动流水线"
+    },
+    "deployment": {
+      "badge": "部署方案",
+      "title": "渐进式部署路径",
+      "subtitle": "从 POC 到生产，按需选择最适合的部署规模"
+    }
+  },
+  "about": {
+    "hero": {
+      "badge": "About Us",
+      "title": "让 AI 成为组织最忠诚的",
+      "highlight": "增长引擎",
+      "subtitle": "PulseMind 由一群相信 AI 应该可控、可审计、真正有用的技术人创立。我们致力于让每一个企业都能安全地拥抱 AI 智能体技术"
+    },
+    "team": {
+      "badge": "核心团队",
+      "title": "打造 PulseMind 的人",
+      "subtitle": "来自顶级企业的资深工程师与产品专家"
+    },
+    "roadmap": {
+      "badge": "发展路线",
+      "title": "产品路线图",
+      "subtitle": "从 MVP 到 Agent OS，三步构建 AI 智能体生态"
+    },
+    "partners": {
+      "badge": "生态合作",
+      "title": "OpenClaw 开源生态",
+      "subtitle": "PulseMind 建立在 OpenClaw 开源框架之上，贡献并受益于活跃的开发者社区",
+      "stats": [
+        { "value": "500+", "label": "开源贡献者" },
+        { "value": "10K+", "label": "GitHub Stars" },
+        { "value": "50+", "label": "集成插件" }
+      ]
+    }
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "预约演示",
+    "subtitle": "留下您的联系信息，我们将在 1 个工作日内与您联系，安排一对一产品演示",
+    "form": {
+      "name": "姓名",
+      "email": "邮箱",
+      "company": "公司名称",
+      "size": "公司规模",
+      "scenario": "感兴趣的场景",
+      "message": "备注信息",
+      "submit": "提交预约申请",
+      "success": "提交成功！",
+      "successMsg": "我们将在 1 个工作日内与您联系，安排演示时间"
+    },
+    "info": {
+      "email": "hello@pulsemind.ai",
+      "wechat": "扫码添加商务微信",
+      "response": "1 个工作日内回复"
+    },
+    "promise": {
+      "title": "我们承诺",
+      "items": [
+        "1 个工作日内响应",
+        "免费 30 分钟产品演示",
+        "专属解决方案顾问",
+        "14 天免费试用"
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "为企业构建安全、可控的 AI 智能体基础设施。让 AI 成为组织最忠诚且可控的增长引擎",
+    "sections": {
+      "product": "产品",
+      "company": "公司",
+      "resources": "资源"
+    },
+    "links": {
+      "gateway": "Gateway 平台",
+      "useCases": "场景案例",
+      "technology": "技术方案",
+      "security": "安全合规",
+      "about": "关于我们",
+      "roadmap": "发展路线",
+      "contact": "联系我们",
+      "whitepaper": "技术白皮书",
+      "docs": "开发者文档",
+      "opensource": "OpenClaw 开源"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0A0A0F;
+  --color-foreground: #FFFFFF;
+  --color-primary: #FF6B00;
+  --color-primary-hover: #FF8533;
+  --color-surface: #141419;
+  --color-surface-hover: #1A1A22;
+  --color-border: #2A2A35;
+  --color-border-hover: #3A3A48;
+  --color-text-secondary: #9CA3AF;
+  --color-accent-blue: #3B82F6;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A35;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A48;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(20, 20, 25, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Pulse line animation for hero */
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-pulse-line {
+  animation: pulse-line 3s linear infinite;
+}
+
+/* Glow effect */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.15),
+              0 0 40px rgba(255, 107, 0, 0.05);
+}
+
+.glow-orange-strong {
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.3),
+              0 0 60px rgba(255, 107, 0, 0.1);
+}

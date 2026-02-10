@@ -90,7 +90,7 @@
 
 ## 🎯 当前状态
 
-### 已创建文件: 60个
+### 已创建文件: 69个
 
 **插件核心** (12个):
 ```
@@ -124,11 +124,15 @@ test/
 └── docker-config.test.ts      ✅ Docker测试
 ```
 
-**POS配置** (9个):
+**POS配置** (13个):
 ```
 pos/
 ├── Dockerfile.ethermint       ✅ Ethermint镜像
 ├── docker-compose.pos.yml     ✅ 多节点编排
+├── README.md                  ✅ POS说明
+├── monitor/
+│   ├── check-status.sh        ✅ 监控状态
+│   └── check-sync.sh          ✅ 监控同步
 ├── config/
 │   ├── genesis.json           ✅ 创世文件
 │   ├── config.toml            ✅ 共识配置
@@ -136,8 +140,12 @@ pos/
 └── scripts/
     ├── init-pos.sh            ✅ 初始化脚本
     ├── start-pos.sh           ✅ 启动脚本
+    ├── generate-genesis.sh    ✅ 创世生成
+    ├── create-validator-tx.sh ✅ 验证者交易
     ├── create-validator.sh    ✅ 验证者脚本
-    └── add-seeds.sh           ✅ 种子配置
+    ├── add-seeds.sh           ✅ 种子配置
+    ├── add-persistent-peers.sh ✅ 持久节点
+    └── set-seed-mode.sh        ✅ 种子模式
 ```
 
 **服务实现** (17个):
@@ -169,21 +177,22 @@ test/
 ├── permissions.test.ts        ✅ 权限测试
 ├── pos-config.test.ts         ✅ POS配置测试
 ├── pos-compose.test.ts        ✅ POS编排测试
-└── pos-manager.test.ts        ✅ POS管理测试
+├── pos-manager.test.ts        ✅ POS管理测试
+└── pos-scripts.test.ts        ✅ POS脚本测试
 ```
 
 ### 代码统计
 
 | 指标 | 数值 |
 |------|------|
-| 文件总数 | 60 |
-| 代码行数 | ~3,200 |
-| TypeScript文件 | 32 |
-| 配置文件 | 7 |
-| Shell脚本 | 7 |
+| 文件总数 | 69 |
+| 代码行数 | ~3,700 |
+| TypeScript文件 | 34 |
+| 配置文件 | 9 |
+| Shell脚本 | 15 |
 | SQL脚本 | 1 |
-| 测试文件 | 11 |
-| 文档文件 | 7 |
+| 测试文件 | 12 |
+| 文档文件 | 9 |
 
 ### 测试覆盖
 
@@ -200,7 +209,8 @@ test/
 | pos-config.test.ts | 2 | ✅ 通过 |
 | pos-compose.test.ts | 2 | ✅ 通过 |
 | pos-manager.test.ts | 1 | ✅ 通过 |
-| **总计** | **33** | **✅ 通过** |
+| pos-scripts.test.ts | 9 | ✅ 通过 |
+| **总计** | **42** | **✅ 通过** |
 
 ---
 

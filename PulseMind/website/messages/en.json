@@ -1,0 +1,291 @@
+{
+  "nav": {
+    "home": "Home",
+    "product": "Product",
+    "useCases": "Use Cases",
+    "technology": "Technology",
+    "about": "About",
+    "contact": "Contact",
+    "demo": "Book Demo"
+  },
+  "hero": {
+    "badge": "AI-Powered Enterprise Platform",
+    "title": "Enterprise Agent Gateway",
+    "subtitle": "Build secure, controllable AI agent infrastructure for your enterprise",
+    "cta1": "Book Demo",
+    "cta2": "Learn More",
+    "stats": {
+      "scenarios": "Use Cases",
+      "setup": "Setup Time",
+      "availability": "Availability"
+    }
+  },
+  "pain": {
+    "badge": "Why Choose PulseMind",
+    "title": "From Passive Noise to Active Asset",
+    "subtitle": "Transform information from cost center to profit center",
+    "before": "Before",
+    "after": "After",
+    "beforeItems": [
+      "Information scattered across channels, manual collection takes 3 hours daily",
+      "Analysis relies on experience, limited coverage",
+      "Reports lag behind events, cannot respond in real-time",
+      "Knowledge silos, impossible to reuse expertise"
+    ],
+    "afterItems": [
+      "AI scans the entire web, auto-aggregates insights",
+      "Multi-model analysis, structured output",
+      "Real-time monitoring, tiered alerts pushed instantly",
+      "Private knowledge base, intelligent RAG Q&A"
+    ]
+  },
+  "valueProps": {
+    "badge": "Core Strengths",
+    "title": "Three Value Propositions",
+    "subtitle": "Empower every organization with their own AI agent army",
+    "props": [
+      {
+        "title": "Zero Code Barrier",
+        "description": "Visual wizard configuration enables business teams to create AI Agents in 3 minutes without writing a single line of code"
+      },
+      {
+        "title": "Lightning Fast Setup",
+        "description": "8 built-in scenario templates and SKILL.md template engine enable rapid Agent behavior definition, plug-and-play"
+      },
+      {
+        "title": "Results Oriented",
+        "description": "Not just data aggregation, but actionable insights. End-to-end value delivery from data to insights to decisions"
+      }
+    ]
+  },
+  "architecture": {
+    "badge": "Product Architecture",
+    "title": "Three-Layer Intelligence Architecture",
+    "subtitle": "Source → Engine → Action, complete closed-loop from data to decision"
+  },
+  "useCases": {
+    "badge": "Use Cases",
+    "title": "8 Smart Scenarios",
+    "subtitle": "Covering enterprise market intelligence, risk management, sales enablement and other core business scenarios",
+    "scenarios": [
+      {
+        "title": "Competitor Intelligence",
+        "subtitle": "Competitor Intelligence",
+        "pain": "Competitor information scattered across dozens of channels. Analysts spend 3 hours daily searching manually, yet miss critical updates",
+        "action": "AI scans the entire web → Auto-clusters competitors → Generates structured daily report → Pushes to enterprise WeChat/DingTalk in real-time",
+        "value": "Save 80% of competitive intelligence gathering time, reduce missed updates from 40% to 5%"
+      },
+      {
+        "title": "Policy Monitoring",
+        "subtitle": "Policy Monitoring",
+        "pain": "Policy announcements scattered across government websites. Interpretation lags, unable to assess business impact timely",
+        "action": "Monitor policy sources continuously → NLP interpretation → Associate business impact assessment → Tiered risk alerts",
+        "value": "Policy response time reduced from 3 days to 2 hours"
+      },
+      {
+        "title": "Risk Warning",
+        "subtitle": "Risk Warning",
+        "pain": "Risk signals drowned in massive information flow, impossible to effectively triage and respond quickly",
+        "action": "Multi-source signal collection → AI-powered risk assessment → Correlation analysis → Auto-trigger response workflows",
+        "value": "Risk identification accuracy up 60%, average response time down 75%"
+      },
+      {
+        "title": "Sales Lead Radar",
+        "subtitle": "Sales Lead Radar",
+        "pain": "Sales leads scattered across multiple platforms, no unified management or priority ranking",
+        "action": "Aggregate channel leads → AI scoring → Intelligent routing → Follow-up reminders",
+        "value": "Lead conversion rate up 35%, sales efficiency up 50%"
+      },
+      {
+        "title": "Executive Decision",
+        "subtitle": "Executive Decision",
+        "pain": "Executives must review hundreds of reports daily, cannot quickly obtain key decision-making information",
+        "action": "Multi-dimensional data aggregation → AI summarization → Personalized daily digest → Decision recommendations",
+        "value": "Executive daily information processing time reduced 70%, decision quality significantly improved"
+      },
+      {
+        "title": "Investment Research",
+        "subtitle": "Investment Research",
+        "pain": "Market event impact judgment relies on experience, analysis coverage limited, response lags",
+        "action": "Event detection → Historical correlation → Impact quantification → Investment recommendation generation",
+        "value": "Event response speed up 10x, analysis coverage expanded 5x"
+      },
+      {
+        "title": "Commodity Supply Chain",
+        "subtitle": "Commodity Supply Chain",
+        "pain": "Commodity price volatility affected by multiple factors, supply chain information fragmented",
+        "action": "Full supply chain monitoring → Price prediction model → Inventory optimization recommendations",
+        "value": "Procurement cost reduced 8-15%, inventory turnover up 25%"
+      },
+      {
+        "title": "Knowledge Base RAG",
+        "subtitle": "Internal Knowledge Base",
+        "pain": "Enterprise knowledge scattered in documents, emails, chats. Slow onboarding, expertise not reusable",
+        "action": "Auto knowledge extraction → Vector embedding → RAG Q&A → Continuous learning",
+        "value": "Knowledge retrieval efficiency up 90%, new employee training cycle reduced 60%"
+      }
+    ]
+  },
+  "industries": {
+    "badge": "Industry Coverage",
+    "title": "Deep Adaptation Across Industries",
+    "subtitle": "From traditional manufacturing to financial investment research",
+    "tabs": {
+      "traditional": {
+        "label": "Traditional Industry",
+        "description": "Digital transformation for manufacturing, retail, logistics and other traditional sectors",
+        "features": ["Supply Chain Intelligence", "Market Dynamics Tracking", "Risk Warning Systems", "Automated Reporting"]
+      },
+      "investment": {
+        "label": "Investment Trading",
+        "description": "Intelligent research and trading assistance for financial institutions and investment firms",
+        "features": ["Event-Driven Analysis", "Quantitative Signal Generation", "Auto Report Writing", "Compliance Monitoring"]
+      },
+      "commodity": {
+        "label": "Commodities",
+        "description": "Full-chain intelligent analysis for commodity trading and futures markets",
+        "features": ["Price Prediction Model", "Supply Chain Tracking", "Inventory Optimization", "Hedging Strategies"]
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to turn AI into your",
+    "highlight": "growth engine?",
+    "subtitle": "Book a 1-on-1 demo to see how PulseMind can empower your team",
+    "cta1": "Book Demo",
+    "cta2": "Download White Paper"
+  },
+  "product": {
+    "hero": {
+      "badge": "Product",
+      "title": "PulseMind Gateway",
+      "subtitle": "Unified control plane for enterprise AI agents. One platform to manage all Agents' lifecycle, permissions, security and audit"
+    },
+    "gateway": {
+      "badge": "PulseMind Gateway",
+      "title": "The Unified Control Center for Enterprise AI",
+      "subtitle": "One Gateway manages all Agents, secure, controllable, auditable",
+      "features": [
+        { "label": "Unified Entry Point", "desc": "All Agents scheduled through a single Gateway" },
+        { "label": "Permission Management", "desc": "RBAC + API Key + IP Whitelist" },
+        { "label": "Usage Monitoring", "desc": "Real-time Token consumption & call frequency dashboard" },
+        { "label": "Multi-Model Routing", "desc": "Intelligent routing to optimal models" }
+      ]
+    },
+    "innovations": {
+      "badge": "Tech Innovation",
+      "title": "Three Core Technology Innovations",
+      "subtitle": "Three pillars supporting enterprise-grade AI Agent infrastructure"
+    },
+    "comparison": {
+      "badge": "Comparison",
+      "title": "Why Choose PulseMind",
+      "subtitle": "Comprehensive comparison with traditional AI platforms"
+    },
+    "security": {
+      "badge": "Security Governance",
+      "title": "Enterprise-Grade Security Assurance",
+      "subtitle": "From deployment to operation, comprehensive security governance system"
+    }
+  },
+  "technology": {
+    "hero": {
+      "badge": "Technology",
+      "title": "Technology Architecture",
+      "subtitle": "From architecture design to deployment operations, full-stack technical solution supporting enterprise-grade AI Agent platform"
+    },
+    "architecture": {
+      "badge": "System Architecture",
+      "title": "Three-Layer Architecture Overview",
+      "subtitle": "Modular design, each layer independently scalable"
+    },
+    "pipeline": {
+      "badge": "NewsOps Pipeline",
+      "title": "Intelligent Information Processing Pipeline",
+      "subtitle": "Fully automated pipeline from raw data to actionable insights"
+    },
+    "deployment": {
+      "badge": "Deployment Plans",
+      "title": "Progressive Deployment Path",
+      "subtitle": "From POC to production, choose the deployment scale that fits your needs"
+    }
+  },
+  "about": {
+    "hero": {
+      "badge": "About Us",
+      "title": "Let AI become your organization's most loyal",
+      "highlight": "growth engine",
+      "subtitle": "Founded by engineers who believe AI should be controllable, auditable, and truly useful. We're committed to enabling every organization to safely embrace AI agent technology"
+    },
+    "team": {
+      "badge": "Core Team",
+      "title": "The People Behind PulseMind",
+      "subtitle": "Seasoned engineers and product experts from top companies"
+    },
+    "roadmap": {
+      "badge": "Roadmap",
+      "title": "Product Roadmap",
+      "subtitle": "Three steps from MVP to Agent OS to build the AI agent ecosystem"
+    },
+    "partners": {
+      "badge": "Ecosystem",
+      "title": "OpenClaw Open Source Ecosystem",
+      "subtitle": "PulseMind is built on the OpenClaw open source framework, contributing to and benefiting from an active developer community",
+      "stats": [
+        { "value": "500+", "label": "Contributors" },
+        { "value": "10K+", "label": "GitHub Stars" },
+        { "value": "50+", "label": "Integrations" }
+      ]
+    }
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Book a Demo",
+    "subtitle": "Leave your contact information and we'll reach out within 1 business day to schedule a 1-on-1 product demo",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company Name",
+      "size": "Company Size",
+      "scenario": "Interested Scenario",
+      "message": "Additional Notes",
+      "submit": "Submit Demo Request",
+      "success": "Submitted!",
+      "successMsg": "We'll contact you within 1 business day to arrange a demo"
+    },
+    "info": {
+      "email": "hello@pulsemind.ai",
+      "wechat": "Scan to add WeChat",
+      "response": "Response within 1 business day"
+    },
+    "promise": {
+      "title": "Our Promise",
+      "items": [
+        "Response within 1 business day",
+        "Free 30-minute product demo",
+        "Dedicated solution consultant",
+        "14-day free trial"
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Build secure, controllable AI agent infrastructure for your enterprise. Let AI become your organization's most loyal and controllable growth engine",
+    "sections": {
+      "product": "Product",
+      "company": "Company",
+      "resources": "Resources"
+    },
+    "links": {
+      "gateway": "Gateway Platform",
+      "useCases": "Use Cases",
+      "technology": "Technology",
+      "security": "Security",
+      "about": "About Us",
+      "roadmap": "Roadmap",
+      "contact": "Contact Us",
+      "whitepaper": "Technical White Paper",
+      "docs": "Developer Docs",
+      "opensource": "OpenClaw Open Source"
+    }
+  }
+}

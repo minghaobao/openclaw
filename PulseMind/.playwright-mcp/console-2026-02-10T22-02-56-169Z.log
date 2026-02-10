@@ -1,0 +1,254 @@
+[    1105ms] [ERROR] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. # @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[    1105ms] [ERROR] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. # @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1064821ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/?_rsc=1ch6o:0
+[ 1064926ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/?_rsc=1ch6o:0
+[ 1065293ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/:0
+[ 1072036ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/?_rsc=kw9md:0
+[ 1072057ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1072293ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1072352ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1072447ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/:0
+[ 1072633ms] Error: notFound() is not allowed to use in root layout
+    at bailOnRootNotFound (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10711:33)
+    at NotAllowedRootHTTPFallbackError (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10718:5)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6708:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1075745ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/:0
+[ 1075977ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/:0
+[ 1076128ms] Error: notFound() is not allowed to use in root layout
+    at bailOnRootNotFound (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10711:33)
+    at NotAllowedRootHTTPFallbackError (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10718:5)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6708:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1079167ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/:0
+[ 1082064ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1085090ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/:0
+[ 1092567ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1102490ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1103008ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1103661ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1103695ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1103883ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1107269ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1107271ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1107397ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/:0
+[ 1107572ms] Error: notFound() is not allowed to use in root layout
+    at bailOnRootNotFound (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10711:33)
+    at NotAllowedRootHTTPFallbackError (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10718:5)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6708:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1126649ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1126902ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1127540ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1127574ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1127777ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1131097ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1131782ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1131946ms] [ERROR] ./PulseMind/website/src/app/contact/page.tsx
+Module not found: Can't resolve './page.tsx'
+
+https://nextjs.org/docs/messages/module-not-found @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 1142275ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh:0
+[ 1142670ms] Error: notFound() is not allowed to use in root layout
+    at bailOnRootNotFound (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10711:33)
+    at NotAllowedRootHTTPFallbackError (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10718:5)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6708:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1145744ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/zh:0
+[ 1160608ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:2297
+[ 1160619ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:2297
+[ 1161460ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:2297
+[ 1161886ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/zh:0
+[ 1162219ms] Error: Failed to call `useTranslations` because the context from `NextIntlClientProvider` was not found.
+
+This can happen because:
+1) You intended to render this component as a Server Component, the render
+   failed, and therefore React attempted to render the component on the client
+   instead. If this is the case, check the console for server errors.
+2) You intended to render this component on the client side, but no context was found.
+   Learn more about this error here: https://next-intl.dev/docs/environments/server-client-components#missing-context
+    at http://localhost:3000/_next/static/chunks/04999__pnpm_d90a3120._.js:6912:19
+    at Navbar (http://localhost:3000/_next/static/chunks/PulseMind_website_src_4470eb49._.js:251:464)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6687:639)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1165264ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/zh:0
+[ 1165992ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/zh:0
+[ 1166259ms] Error: Failed to call `useTranslations` because the context from `NextIntlClientProvider` was not found.
+
+This can happen because:
+1) You intended to render this component as a Server Component, the render
+   failed, and therefore React attempted to render the component on the client
+   instead. If this is the case, check the console for server errors.
+2) You intended to render this component on the client side, but no context was found.
+   Learn more about this error here: https://next-intl.dev/docs/environments/server-client-components#missing-context
+    at http://localhost:3000/_next/static/chunks/04999__pnpm_d90a3120._.js:6912:19
+    at Navbar (http://localhost:3000/_next/static/chunks/PulseMind_website_src_4470eb49._.js:251:464)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6687:639)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1169282ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/zh:0
+[ 1269956ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:2297
+[ 1270768ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/zh:0
+[ 1271054ms] Error: Failed to call `useTranslations` because the context from `NextIntlClientProvider` was not found.
+
+This can happen because:
+1) You intended to render this component as a Server Component, the render
+   failed, and therefore React attempted to render the component on the client
+   instead. If this is the case, check the console for server errors.
+2) You intended to render this component on the client side, but no context was found.
+   Learn more about this error here: https://next-intl.dev/docs/environments/server-client-components#missing-context
+    at http://localhost:3000/_next/static/chunks/04999__pnpm_d90a3120._.js:6912:19
+    at Navbar (http://localhost:3000/_next/static/chunks/PulseMind_website_src_4470eb49._.js:251:464)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:14826:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:4651:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6112:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:6687:639)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:965:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9562:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9456:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9440:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:9105:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_react-dom_ac8dab71._.js:10230:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/1a0cc_next_dist_compiled_fb7cbfab._.js:2647:64)
+[ 1274076ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__6acf85aa._.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/zh:0
+[ 1321527ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1322529ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1323532ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1324534ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1325536ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1330540ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1335543ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1340546ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1345549ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1350552ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1355565ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 1360571ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=epVpsGPXOLtM_m4bzj8ox' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_client_3d339831._.js:10878
+[ 2356839ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh:0
+[ 2375505ms] [ERROR] ./PulseMind/website/src/components/home/use-case-grid.tsx:30:18
+Parsing ecmascript source code failed
+  28 |
+  29 |       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+> 30 |         {useCases.map((useCase) => {
+     |                  ^
+  31 |           const Icon = iconMap[useCase.icon]
+  32 |           return (
+  33 |             <motion.div key={useCase.id} variants={fadeInUp}>
+
+Expected a semicolon
+
+Import trace:
+  Server Component:
+    ./PulseMind/website/src/components/home/use-case-grid.tsx
+    ./PulseMind/website/src/app/page.tsx @ http://localhost:3000/_next/static/chunks/1a0cc_next_dist_9016e0db._.js:3127
+[ 2394035ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh?_rsc=kw9md:0
+[ 2394147ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/zh:0

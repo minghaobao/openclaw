@@ -209,6 +209,12 @@ curl -H "X-Gateway-Token: YOUR_TOKEN" \
   http://localhost:18789/api/blockchain/pos/topology
 curl -H "X-Gateway-Token: YOUR_TOKEN" \
   http://localhost:18789/api/blockchain/pos/validators
+
+# POS监控脚本
+POS_RPC_URL="http://localhost:26657" \
+  bash extensions/blockchain-pos/pos/monitor/check-status.sh
+POS_RPC_URL="http://localhost:26657" \
+  bash extensions/blockchain-pos/pos/monitor/check-sync.sh
 ```
 
 ### Web界面
@@ -275,6 +281,11 @@ extensions/blockchain-pos/
 
 - [DESIGN.md](./DESIGN.md)
 - [DESIGN-POS.md](./DESIGN-POS.md)
+
+## POS说明
+
+- [pos/README.md](./pos/README.md)
+- [docs/blockchain-pos/install-maintain.md](../docs/blockchain-pos/install-maintain.md)
 
 ## 安全注意事项
 

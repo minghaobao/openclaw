@@ -1,0 +1,66 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { Check, Loader, Clock } from 'lucide-react'
+import { Section, SectionHeader } from '@/components/ui/section'
+import { fadeInUp } from '@/lib/animations'
+import { roadmapPhases } from '@/lib/constants'
+
+const statusConfig = {
+  completed: { icon: Check, color: 'text-green-400', bg: 'bg-green-400/10 border-green-400/30', label: '已完成' },
+  current: { icon: Loader, color: 'text-primary', bg: 'bg-primary/10 border-primary/30', label: '进行中' },
+  upcoming: { icon: Clock, color: 'text-text-secondary', bg: 'bg-surface border-border', label: '规划中' },
+}
+
+export function Roadmap() {
+  return (
+    <Section id="roadmap">
+      <SectionHeader
+        badge="发展路线"
+        title="产品路线图"
+        subtitle="从 MVP 到 Agent OS，三步构建 AI 智能体生态"
+      />
+
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        {roadmapPhases.map((phase) => {
+          const cfg = statusConfig[phase.status]
+          return (
+            <motion.div
+              key={phase.phase}
+              variants={fadeInUp}
+              className={`rounded-xl border p-8 ${cfg.bg}`}
+            >
+              {/* Phase label */}
+              <div className={`mb-2 text-sm font-mono font-medium ${cfg.color}`}>
+                {phase.phase}
+              </div>
+
+              {/* Status badge */}
+              <div className="mb-4 flex items-center gap-2">
+                <cfg.icon className={`h-4 w-4 ${cfg.color}`} />
+                <span className={`text-xs font-medium ${cfg.color}`}>{cfg.label}</span>
+              </div>
+
+              {/* Title + period */}
+              <h3 className="text-xl font-bold text-white">{phase.title}</h3>
+              <p className="mt-1 text-sm text-text-secondary">{phase.period}</p>
+
+              {/* Divider */}
+              <div className="my-5 h-px bg-border/50" />
+
+              {/* Items */}
+              <ul className="space-y-3">
+                {phase.items.map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-text-secondary">
+                    <cfg.icon className={`h-3.5 w-3.5 shrink-0 ${cfg.color}`} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )
+        })}
+      </div>
+    </Section>
+  )
+}

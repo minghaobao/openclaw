@@ -12,3 +12,10 @@ fi
 cp -f /opt/pos/config/genesis.json "${DATA_DIR}/config/genesis.json"
 cp -f /opt/pos/config/config.toml "${DATA_DIR}/config/config.toml"
 cp -f /opt/pos/config/app.toml "${DATA_DIR}/config/app.toml"
+
+if [ -n "${POS_SEEDS:-}" ]; then
+  /opt/pos/add-seeds.sh
+fi
+if [ -n "${POS_PERSISTENT_PEERS:-}" ]; then
+  /opt/pos/add-persistent-peers.sh
+fi
