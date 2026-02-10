@@ -4,10 +4,9 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Factory, LineChart, Warehouse } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
-import { industries } from '@/lib/constants'
 import { fadeInUp } from '@/lib/animations'
 import { useLanguage, getTranslation } from '@/lib/useLanguage'
-import { industriesTexts } from '@/lib/translations'
+import { industriesTexts, industriesData } from '@/lib/translations'
 
 const tabsData = [
   { key: 'traditional' as const, labelEn: 'Traditional Industries', labelZh: '传统行业', icon: Factory },
@@ -17,8 +16,13 @@ const tabsData = [
 
 export function IndustryTabs() {
   const { language } = useLanguage()
-  const [active, setActive] = useState<keyof typeof industries>('traditional')
-  const current = industries[active]
+  const [active, setActive] = useState<keyof typeof industriesData>('traditional')
+  const industryData = industriesData[active]
+  const current = {
+    label: language === 'en' ? industryData.labelEn : industryData.labelZh,
+    description: language === 'en' ? industryData.descriptionEn : industryData.descriptionZh,
+    features: language === 'en' ? industryData.featuresEn : industryData.featuresZh,
+  }
 
   return (
     <Section>

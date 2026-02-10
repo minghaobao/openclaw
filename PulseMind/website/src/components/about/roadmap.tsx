@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Check, Loader, Clock } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { fadeInUp } from '@/lib/animations'
-import { roadmapPhases } from '@/lib/constants'
+import { roadmapData } from '@/lib/translations'
 import { useLanguage, getTranslation } from '@/lib/useLanguage'
 
 const getStatusConfig = (language: 'en' | 'zh') => ({
@@ -45,17 +45,33 @@ export function Roadmap() {
       />
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-        {roadmapPhases.map((phase) => {
-          const cfg = statusConfig[phase.status as keyof typeof statusConfig]
+        {roadmapData.map((phase) => {
+          const statusKey = language === 'en' ? phase.statusEn.toLowerCase().replace(' ', '') : phase.statusZh.toLowerCase().replace(' ', '')
+          const statusMap: Record<string, 'completed' | 'current' | 'upcoming'> = {
+            'completed': 'completed',
+            'inprogress': 'current',
+            'upcoming': 'upcoming',
+            '已完成': 'completed',
+            '进行中': 'current',
+            '规划中': 'upcoming',
+          }
+          const status = statusMap[statusKey] || 'upcoming'
+          const cfg = statusConfig[status]
+
+          const phaseLabel = language === 'en' ? phase.phaseEn : phase.phaseZh
+          const title = language === 'en' ? phase.titleEn : phase.titleZh
+          const period = language === 'en' ? phase.periodEn : phase.periodZh
+          const items = language === 'en' ? phase.itemsEn : phase.itemsZh
+
           return (
             <motion.div
-              key={phase.phase}
+              key={phaseLabel}
               variants={fadeInUp}
               className={`rounded-xl border p-8 ${cfg.bg}`}
             >
               {/* Phase label */}
               <div className={`mb-2 text-sm font-mono font-medium ${cfg.color}`}>
-                {phase.phase}
+                {phaseLabel}
               </div>
 
               {/* Status badge */}
@@ -65,15 +81,15 @@ export function Roadmap() {
               </div>
 
               {/* Title + period */}
-              <h3 className="text-xl font-bold text-white">{phase.title}</h3>
-              <p className="mt-1 text-sm text-text-secondary">{phase.period}</p>
+              <h3 className="text-xl font-bold text-white">{title}</h3>
+              <p className="mt-1 text-sm text-text-secondary">{period}</p>
 
               {/* Divider */}
               <div className="my-5 h-px bg-border/50" />
 
               {/* Items */}
               <ul className="space-y-3">
-                {phase.items.map((item) => (
+                {items.map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-text-secondary">
                     <cfg.icon className={`h-3.5 w-3.5 shrink-0 ${cfg.color}`} />
                     {item}
