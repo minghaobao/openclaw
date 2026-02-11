@@ -1,5 +1,3 @@
-'use client'
-
 import type { MarketPlugin, MarketSkill } from './market-types'
 import { mockPlugins, mockSkills } from './market-data'
 
