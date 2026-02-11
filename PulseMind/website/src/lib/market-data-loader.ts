@@ -16,7 +16,7 @@ export async function loadPlugins(): Promise<readonly MarketPlugin[]> {
 
   try {
     const response = await fetch('/data/plugins.json', {
-      cache: 'force-cache' // 缓存结果
+      next: { revalidate: 3600 } // ISR: revalidate every hour
     })
     if (response.ok) {
       const data = await response.json()
@@ -28,6 +28,7 @@ export async function loadPlugins(): Promise<readonly MarketPlugin[]> {
   }
 
   // 备选：返回 mock 数据
+  cachedPlugins = mockPlugins
   return mockPlugins
 }
 
@@ -36,7 +37,7 @@ export async function loadSkills(): Promise<readonly MarketSkill[]> {
 
   try {
     const response = await fetch('/data/skills.json', {
-      cache: 'force-cache'
+      next: { revalidate: 3600 } // ISR: revalidate every hour
     })
     if (response.ok) {
       const data = await response.json()
@@ -48,6 +49,7 @@ export async function loadSkills(): Promise<readonly MarketSkill[]> {
   }
 
   // 备选：返回 mock 数据
+  cachedSkills = mockSkills
   return mockSkills
 }
 
