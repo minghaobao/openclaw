@@ -1,0 +1,28 @@
+{
+  "name": "xhs-publisher",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenClaw 小红书自动发帖扩展",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "commander": "^11.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vitest": "^0.34.0",
+    "@vitest/coverage-v8": "^0.34.0",
+    "@types/node": "^20.8.0"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "install": ["pnpm install"]
+  }
+}

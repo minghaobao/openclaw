@@ -14,6 +14,7 @@ const navLinksData = [
   { label: { en: 'Product', zh: '产品' }, href: '/product' },
   { label: { en: 'Use Cases', zh: '场景案例' }, href: '/use-cases' },
   { label: { en: 'Technology', zh: '技术方案' }, href: '/technology' },
+  { label: { en: 'Market', zh: '市场' }, href: '/market' },
   { label: { en: 'About', zh: '关于我们' }, href: '/about' },
   { label: { en: 'Contact', zh: '联系我们' }, href: '/contact' },
 ]

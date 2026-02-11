@@ -1,0 +1,36 @@
+{
+  "id": "xhs-publisher",
+  "name": "小红书发帖助手",
+  "version": "0.1.0",
+  "description": "通过预设账号自动在小红书发布图文内容",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用小红书发帖功能"
+      },
+      "cookiesDir": {
+        "type": "string",
+        "default": "~/.openclaw/xhs-cookies",
+        "description": "存放账号 Cookie 文件的目录路径"
+      },
+      "defaultAccount": {
+        "type": "string",
+        "description": "默认账号标识（不指定则使用第一个可用账号）"
+      },
+      "headless": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否以无头模式运行浏览器"
+      },
+      "slowMo": {
+        "type": "number",
+        "default": 100,
+        "description": "操作延迟(ms)，防反爬检测"
+      }
+    },
+    "required": []
+  }
+}

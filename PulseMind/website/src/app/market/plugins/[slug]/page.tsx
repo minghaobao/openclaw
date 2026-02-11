@@ -1,0 +1,71 @@
+import { notFound } from 'next/navigation'
+import { mockPlugins } from '@/lib/market-data'
+import { DetailHeader } from '@/components/market/detail-header'
+import { DetailSidebar } from '@/components/market/detail-sidebar'
+import { SecurityAudit } from '@/components/market/security-audit'
+import { InstallCommand } from '@/components/market/install-command'
+
+export function generateStaticParams() {
+  return mockPlugins.map((plugin) => ({
+    slug: plugin.slug
+  }))
+}
+
+interface PluginDetailPageProps {
+  params: {
+    slug: string
+  }
+}
+
+export function generateMetadata({ params }: PluginDetailPageProps) {
+  const plugin = mockPlugins.find((p) => p.slug === params.slug)
+  return {
+    title: plugin ? `${plugin.nameEn} | OpenClaw Market` : 'Plugin Not Found',
+    description: plugin?.descriptionEn
+  }
+}
+
+export default function PluginDetailPage({ params }: PluginDetailPageProps) {
+  const plugin = mockPlugins.find((p) => p.slug === params.slug)
+
+  if (!plugin) {
+    notFound()
+  }
+
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-gray-950 to-gray-900 pt-32 pb-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Detail Header */}
+        <DetailHeader item={plugin} />
+
+        {/* Two-column layout */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-3">
+          {/* Main Content (2/3) */}
+          <div className="lg:col-span-2">
+            {/* Installation Section */}
+            <section className="mb-12">
+              <h2 className="mb-6 text-2xl font-bold text-white">Installation</h2>
+              <InstallCommand command={plugin.installCommand} />
+            </section>
+
+            {/* Security Audit Section */}
+            <SecurityAudit audit={plugin.securityAudit} />
+
+            {/* README Section */}
+            <section className="mt-12 rounded-xl border border-border bg-surface p-6">
+              <h2 className="mb-6 text-2xl font-bold text-white">Documentation</h2>
+              <div className="prose prose-invert max-w-none">
+                <p className="text-gray-300 whitespace-pre-wrap">{plugin.readmeEn}</p>
+              </div>
+            </section>
+          </div>
+
+          {/* Sidebar (1/3) */}
+          <div className="lg:col-span-1">
+            <DetailSidebar item={plugin} />
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
