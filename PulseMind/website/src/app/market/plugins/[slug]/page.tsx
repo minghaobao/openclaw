@@ -22,12 +22,13 @@ export async function generateStaticParams() {
 }
 
 interface PluginDetailPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
-export async function generateMetadata({ params }: PluginDetailPageProps) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   // Try file system first (build time), then fallback to fetch (runtime)
   let plugins = await loadPluginsFromFile().catch(() => null)
   if (!plugins) {
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PluginDetailPageProps) {
     plugins = mockPlugins
   }
 
-  const plugin = plugins.find((p) => p.slug === params.slug)
+  const plugin = plugins.find((p) => p.slug === slug)
 
   return {
     title: plugin ? `${plugin.nameEn} | OpenClaw Market` : 'Plugin Not Found',
@@ -45,19 +46,33 @@ export async function generateMetadata({ params }: PluginDetailPageProps) {
   }
 }
 
-export default async function PluginDetailPage({ params }: PluginDetailPageProps) {
+export default async function PluginDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   // Try file system first (build time), then fallback to fetch (runtime)
-  let allPlugins = await loadPluginsFromFile().catch(() => null)
-  if (!allPlugins) {
-    allPlugins = await loadPlugins().catch(() => null)
+  let allPlugins: any = null
+
+  try {
+    allPlugins = await loadPluginsFromFile()
+  } catch (e) {
+    console.warn('loadPluginsFromFile failed:', e)
   }
-  if (!allPlugins) {
+
+  if (!allPlugins || !Array.isArray(allPlugins)) {
+    try {
+      allPlugins = await loadPlugins()
+    } catch (e) {
+      console.warn('loadPlugins failed:', e)
+    }
+  }
+
+  if (!allPlugins || !Array.isArray(allPlugins)) {
     allPlugins = mockPlugins
   }
 
-  const plugin = allPlugins.find((p) => p.slug === params.slug)
+  const plugin = allPlugins.find((p: any) => p.slug === slug)
 
   if (!plugin) {
+    console.warn(`Plugin not found for slug: ${slug}, available slugs:`, allPlugins.map((p: any) => p.slug).slice(0, 5))
     notFound()
   }
 

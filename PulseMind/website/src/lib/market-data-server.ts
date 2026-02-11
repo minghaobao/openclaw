@@ -11,9 +11,22 @@ function loadDataFromFileSync(filename: 'plugins' | 'skills'): any[] | null {
     // 在构建时读取文件
     const filePath = join(process.cwd(), 'public', 'data', `${filename}.json`)
     const content = readFileSync(filePath, 'utf-8')
-    return JSON.parse(content)
+    const data = JSON.parse(content)
+
+    // 验证数据格式
+    if (!Array.isArray(data)) {
+      console.warn(`${filename}.json is not an array, got:`, typeof data)
+      return null
+    }
+
+    if (data.length === 0) {
+      console.warn(`${filename}.json is empty`)
+      return null
+    }
+
+    return data
   } catch (error) {
-    console.warn(`Failed to load ${filename} from file:`, error)
+    console.warn(`Failed to load ${filename} from file:`, error instanceof Error ? error.message : String(error))
     return null
   }
 }

@@ -22,12 +22,13 @@ export async function generateStaticParams() {
 }
 
 interface SkillDetailPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
-export async function generateMetadata({ params }: SkillDetailPageProps) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   // Try file system first (build time), then fallback to fetch (runtime)
   let skills = await loadSkillsFromFile().catch(() => null)
   if (!skills) {
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: SkillDetailPageProps) {
     skills = mockSkills
   }
 
-  const skill = skills.find((s) => s.slug === params.slug)
+  const skill = skills.find((s) => s.slug === slug)
 
   return {
     title: skill ? `${skill.nameEn} | OpenClaw Market` : 'Skill Not Found',
@@ -45,7 +46,8 @@ export async function generateMetadata({ params }: SkillDetailPageProps) {
   }
 }
 
-export default async function SkillDetailPage({ params }: SkillDetailPageProps) {
+export default async function SkillDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   // Try file system first (build time), then fallback to fetch (runtime)
   let allSkills = await loadSkillsFromFile().catch(() => null)
   if (!allSkills) {
@@ -55,7 +57,7 @@ export default async function SkillDetailPage({ params }: SkillDetailPageProps) 
     allSkills = mockSkills
   }
 
-  const skill = allSkills.find((s) => s.slug === params.slug)
+  const skill = allSkills.find((s) => s.slug === slug)
 
   if (!skill) {
     notFound()
