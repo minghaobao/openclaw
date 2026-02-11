@@ -16,8 +16,9 @@ const PAGE_SIZE = 24
 
 export default function PluginsPage() {
   const { language } = useLanguage()
+  const [mounted, setMounted] = useState(false)
   const [plugins, setPlugins] = useState<readonly MarketPlugin[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [filters, setFilters] = useState<MarketFilters>({
     search: '',
     category: 'all',
@@ -26,10 +27,17 @@ export default function PluginsPage() {
   })
   const [currentPage, setCurrentPage] = useState(1)
 
+  // Mark component as mounted to avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true)
+    setIsLoading(true)
+  }, [])
+
   // Load real data on mount
   useEffect(() => {
+    if (!mounted) return
     loadPlugins().then(setPlugins).finally(() => setIsLoading(false))
-  }, [])
+  }, [mounted])
 
   // Reset to page 1 when filters change
   useEffect(() => {
