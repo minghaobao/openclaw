@@ -23,7 +23,7 @@ export function ItemGrid({ items, renderCard, emptyMessage = 'No items found' }:
     <motion.div
       variants={staggerContainer}
       initial="hidden"
-      animate="show"
+      animate="visible"
       className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
     >
       {items.map((item, idx) => (
