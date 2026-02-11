@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { mockSkills } from '@/lib/market-data'
-import { loadSkills, getAllSkillSlugs } from '@/lib/market-data-loader'
+import { loadSkills } from '@/lib/market-data-loader'
+import { getAllSkillSlugs, loadSkillsFromFile } from '@/lib/market-data-server'
 import { DetailHeader } from '@/components/market/detail-header'
 import { DetailSidebar } from '@/components/market/detail-sidebar'
 import { SecurityAudit } from '@/components/market/security-audit'
@@ -27,9 +28,16 @@ interface SkillDetailPageProps {
 }
 
 export async function generateMetadata({ params }: SkillDetailPageProps) {
-  const skill = await loadSkills().then((skills) =>
-    skills.find((s) => s.slug === params.slug)
-  ).catch(() => mockSkills.find((s) => s.slug === params.slug))
+  // Try file system first (build time), then fallback to fetch (runtime)
+  let skills = await loadSkillsFromFile().catch(() => null)
+  if (!skills) {
+    skills = await loadSkills().catch(() => null)
+  }
+  if (!skills) {
+    skills = mockSkills
+  }
+
+  const skill = skills.find((s) => s.slug === params.slug)
 
   return {
     title: skill ? `${skill.nameEn} | OpenClaw Market` : 'Skill Not Found',
@@ -38,7 +46,15 @@ export async function generateMetadata({ params }: SkillDetailPageProps) {
 }
 
 export default async function SkillDetailPage({ params }: SkillDetailPageProps) {
-  const allSkills = await loadSkills()
+  // Try file system first (build time), then fallback to fetch (runtime)
+  let allSkills = await loadSkillsFromFile().catch(() => null)
+  if (!allSkills) {
+    allSkills = await loadSkills().catch(() => null)
+  }
+  if (!allSkills) {
+    allSkills = mockSkills
+  }
+
   const skill = allSkills.find((s) => s.slug === params.slug)
 
   if (!skill) {

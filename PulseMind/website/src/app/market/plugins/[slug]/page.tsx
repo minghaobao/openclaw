@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { mockPlugins } from '@/lib/market-data'
-import { loadPlugins, getAllPluginSlugs } from '@/lib/market-data-loader'
+import { loadPlugins } from '@/lib/market-data-loader'
+import { getAllPluginSlugs, loadPluginsFromFile } from '@/lib/market-data-server'
 import { DetailHeader } from '@/components/market/detail-header'
 import { DetailSidebar } from '@/components/market/detail-sidebar'
 import { SecurityAudit } from '@/components/market/security-audit'
@@ -27,9 +28,16 @@ interface PluginDetailPageProps {
 }
 
 export async function generateMetadata({ params }: PluginDetailPageProps) {
-  const plugin = await loadPlugins().then((plugins) =>
-    plugins.find((p) => p.slug === params.slug)
-  ).catch(() => mockPlugins.find((p) => p.slug === params.slug))
+  // Try file system first (build time), then fallback to fetch (runtime)
+  let plugins = await loadPluginsFromFile().catch(() => null)
+  if (!plugins) {
+    plugins = await loadPlugins().catch(() => null)
+  }
+  if (!plugins) {
+    plugins = mockPlugins
+  }
+
+  const plugin = plugins.find((p) => p.slug === params.slug)
 
   return {
     title: plugin ? `${plugin.nameEn} | OpenClaw Market` : 'Plugin Not Found',
@@ -38,7 +46,15 @@ export async function generateMetadata({ params }: PluginDetailPageProps) {
 }
 
 export default async function PluginDetailPage({ params }: PluginDetailPageProps) {
-  const allPlugins = await loadPlugins()
+  // Try file system first (build time), then fallback to fetch (runtime)
+  let allPlugins = await loadPluginsFromFile().catch(() => null)
+  if (!allPlugins) {
+    allPlugins = await loadPlugins().catch(() => null)
+  }
+  if (!allPlugins) {
+    allPlugins = mockPlugins
+  }
+
   const plugin = allPlugins.find((p) => p.slug === params.slug)
 
   if (!plugin) {
