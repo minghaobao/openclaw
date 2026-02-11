@@ -46,14 +46,14 @@ export function DetailSidebar({ item }: DetailSidebarProps) {
       )}
 
       {/* Triggers (Skill) */}
-      {isSkill && 'triggers' in item && item.triggers.length > 0 && (
+      {isSkill && 'triggers' in item && (item as any).triggers?.length > 0 && (
         <div className="rounded-xl border border-border bg-surface p-6">
           <div className="flex items-center gap-2 mb-4">
             <Zap size={20} className="text-orange-400" />
             <h3 className="font-semibold text-white">{language === 'zh' ? '触发器' : 'Triggers'}</h3>
           </div>
           <div className="space-y-2">
-            {item.triggers.map((trigger) => (
+            {(item as any).triggers.map((trigger: string) => (
               <p key={trigger} className="text-sm text-gray-300">
                 • {trigger}
               </p>
@@ -63,14 +63,14 @@ export function DetailSidebar({ item }: DetailSidebarProps) {
       )}
 
       {/* Required Tools (Skill) */}
-      {isSkill && 'requiredTools' in item && item.requiredTools.length > 0 && (
+      {isSkill && 'requiredTools' in item && (item as any).requiredTools?.length > 0 && (
         <div className="rounded-xl border border-border bg-surface p-6">
           <div className="flex items-center gap-2 mb-4">
             <Wrench size={20} className="text-cyan-400" />
             <h3 className="font-semibold text-white">{language === 'zh' ? '需要的工具' : 'Required Tools'}</h3>
           </div>
           <div className="space-y-2">
-            {item.requiredTools.map((tool) => (
+            {(item as any).requiredTools.map((tool: string) => (
               <p key={tool} className="text-sm text-gray-300">
                 • {tool}
               </p>

@@ -69,14 +69,14 @@ export interface MarketSkill {
   readonly stars: number
   readonly lastUpdated: string
   readonly installCommand: string
-  readonly skillFilePath: string
+  readonly skillFilePath?: string
   readonly readmeEn: string
   readonly readmeZh: string
   readonly featured: boolean
   readonly verified: boolean
   readonly securityAudit?: SecurityAuditSummary
-  readonly triggers: readonly string[]
-  readonly requiredTools: readonly string[]
+  readonly triggers?: readonly string[]
+  readonly requiredTools?: readonly string[]
   readonly compatibleVersions: string
 }
 

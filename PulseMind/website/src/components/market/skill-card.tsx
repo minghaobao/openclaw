@@ -58,10 +58,10 @@ export function SkillCard({ skill }: SkillCardProps) {
         </div>
 
         {/* Triggers */}
-        {skill.triggers.length > 0 && (
+        {(skill.triggers ?? []).length > 0 && (
           <div className="mb-3 flex items-center gap-2 text-xs text-gray-400">
             <Zap size={14} className="text-orange-400" />
-            <span className="truncate">{skill.triggers[0]}</span>
+            <span className="truncate">{(skill.triggers ?? [])[0]}</span>
           </div>
         )}
 
