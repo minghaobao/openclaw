@@ -1,14 +1,23 @@
 import { notFound } from 'next/navigation'
 import { mockSkills } from '@/lib/market-data'
+import { loadSkills, getAllSkillSlugs } from '@/lib/market-data-loader'
 import { DetailHeader } from '@/components/market/detail-header'
 import { DetailSidebar } from '@/components/market/detail-sidebar'
 import { SecurityAudit } from '@/components/market/security-audit'
 import { InstallCommand } from '@/components/market/install-command'
 
-export function generateStaticParams() {
-  return mockSkills.map((skill) => ({
-    slug: skill.slug
-  }))
+export async function generateStaticParams() {
+  try {
+    const slugs = await getAllSkillSlugs()
+    return slugs.map((slug) => ({
+      slug
+    }))
+  } catch {
+    // Fallback to mock data if loading fails
+    return mockSkills.map((skill) => ({
+      slug: skill.slug
+    }))
+  }
 }
 
 interface SkillDetailPageProps {
@@ -17,16 +26,20 @@ interface SkillDetailPageProps {
   }
 }
 
-export function generateMetadata({ params }: SkillDetailPageProps) {
-  const skill = mockSkills.find((s) => s.slug === params.slug)
+export async function generateMetadata({ params }: SkillDetailPageProps) {
+  const skill = await loadSkills().then((skills) =>
+    skills.find((s) => s.slug === params.slug)
+  ).catch(() => mockSkills.find((s) => s.slug === params.slug))
+
   return {
     title: skill ? `${skill.nameEn} | OpenClaw Market` : 'Skill Not Found',
     description: skill?.descriptionEn
   }
 }
 
-export default function SkillDetailPage({ params }: SkillDetailPageProps) {
-  const skill = mockSkills.find((s) => s.slug === params.slug)
+export default async function SkillDetailPage({ params }: SkillDetailPageProps) {
+  const allSkills = await loadSkills()
+  const skill = allSkills.find((s) => s.slug === params.slug)
 
   if (!skill) {
     notFound()

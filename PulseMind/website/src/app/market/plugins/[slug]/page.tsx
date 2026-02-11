@@ -1,14 +1,23 @@
 import { notFound } from 'next/navigation'
 import { mockPlugins } from '@/lib/market-data'
+import { loadPlugins, getAllPluginSlugs } from '@/lib/market-data-loader'
 import { DetailHeader } from '@/components/market/detail-header'
 import { DetailSidebar } from '@/components/market/detail-sidebar'
 import { SecurityAudit } from '@/components/market/security-audit'
 import { InstallCommand } from '@/components/market/install-command'
 
-export function generateStaticParams() {
-  return mockPlugins.map((plugin) => ({
-    slug: plugin.slug
-  }))
+export async function generateStaticParams() {
+  try {
+    const slugs = await getAllPluginSlugs()
+    return slugs.map((slug) => ({
+      slug
+    }))
+  } catch {
+    // Fallback to mock data if loading fails
+    return mockPlugins.map((plugin) => ({
+      slug: plugin.slug
+    }))
+  }
 }
 
 interface PluginDetailPageProps {
@@ -17,16 +26,20 @@ interface PluginDetailPageProps {
   }
 }
 
-export function generateMetadata({ params }: PluginDetailPageProps) {
-  const plugin = mockPlugins.find((p) => p.slug === params.slug)
+export async function generateMetadata({ params }: PluginDetailPageProps) {
+  const plugin = await loadPlugins().then((plugins) =>
+    plugins.find((p) => p.slug === params.slug)
+  ).catch(() => mockPlugins.find((p) => p.slug === params.slug))
+
   return {
     title: plugin ? `${plugin.nameEn} | OpenClaw Market` : 'Plugin Not Found',
     description: plugin?.descriptionEn
   }
 }
 
-export default function PluginDetailPage({ params }: PluginDetailPageProps) {
-  const plugin = mockPlugins.find((p) => p.slug === params.slug)
+export default async function PluginDetailPage({ params }: PluginDetailPageProps) {
+  const allPlugins = await loadPlugins()
+  const plugin = allPlugins.find((p) => p.slug === params.slug)
 
   if (!plugin) {
     notFound()
